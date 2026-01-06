@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vegetable Crops - Smart Farmers</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="Free HTML Templates" name="keywords">
+  <meta content="Free HTML Templates" name="description">
+
+  <!-- Favicon -->
+  <link href="img/favicon.ico" rel="icon">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Icon Font Stylesheet -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries Stylesheet -->
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Template Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f8fff8;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1,
+    h2 {
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      padding: 30px;
+      font-size: 10rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1400px;
+      margin: auto;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: 0.3s;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .card-content h2 {
+      font-size: 20px;
+      margin: 10px 0;
+      color: #1b5e20;
+    }
+
+    .short-info {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #666;
+    }
+
+    .details {
+      display: none;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: 10px;
+      color: #444;
+      text-align: left;
+    }
+
+    .toggle-btn {
+      background: #43a047;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .toggle-btn:hover {
+      background: #2e7d32;
+    }
+
+    .admin-panel {
+      max-width: 700px;
+      margin: auto;
+      background: #e8f5e9;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .admin-panel input,
+    .admin-panel textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .admin-panel button {
+      background: #388e3c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .admin-panel button:hover {
+      background: #2e7d32;
+    }
+  </style>
+
+  <!-- Authentication Script -->
+  <script src="auth.js"></script>
+  <script>
+    // Require authentication before page loads
+    if (!isLoggedIn()) {
+      window.location.href = 'login.html';
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="top-bar">
+    <div class="top-left">
+      <img src="img/logo.png" alt="Logo" class="logo">
+      <span class="brand">Smart Farmers</span>
+    </div>
+
+    <div class="top-center">
+      <a href="live weather.html"><button id="weather-btn">🌤 Live Weather</button></a>
+    </div>
+
+    <div class="top-right">
+      <a href="ai chat.html"> <button id="voice-btn">🎤 AI Voice Assistant</button></a>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+
+        <li class="dropdown">
+          <a href="#" class="nav-link active">Farming</a>
+          <ul class="dropdown-menu">
+            <li><a href="fruitCrops.html">Fruit Crops</a></li>
+            <li><a href="fieldCrops.html">Field Crops</a></li>
+            <li><a href="vegetable.html" class="active">Vegetable Crops</a></li>
+            <li><a href="organic.html">Organic Culture</a></li>
+            <li><a href="Animal.html">Animal Farming</a></li>
+            <li><a href="water-management.html">Water Management</a></li>
+          </ul>
+        </li>
+
+        <li><a href="service.html" class="nav-link">Services</a></li>
+        <li><a href="subsidy.html" class="nav-link">Subsidy</a></li>
+        <li><a href="market_place.html" class="nav-link">Market_Place</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+
+        <li class="dropdown">
+          <a href="#" class="nav-link">Farmers</a>
+          <ul class="dropdown-menu">
+            <li><a href="Labor_log.html">Labor Job</a></li>
+            <li><a href="workers.html">Workers</a></li>
+            <li><a href="labor-profile.html">Labor_Profile</a></li>
+            <li><a href="payments.html">Payment History</a></li>
+          </ul>
+        </li>
+
+        <li><a href="Export_Zone.html" class="nav-link">Export_Zone</a></li>
+        <li><a href="#" class="nav-link">Leaf_Disease</a></li>
+        <li><a href="#" class="nav-link">Yield_Prediction</a></li>
+
+        <!-- User Profile & Logout -->
+        <li class="dropdown">
+          <a href="#" class="nav-link active" id="userProfileLink">
+            <i class="fas fa-user"></i> <span id="userName">User</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="#" id="viewProfile">View Profile</a></li>
+            <li><a href="#" id="logoutBtn">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Content Section -->
+  <h1>🥦 Vegetable Crops Farming Information System 🍅</h1>
+
+  <!-- Vegetables Grid -->
+  <div class="grid" id="vegetableGrid">
+    <!-- Tomato -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/tomato.png" alt="Tomato">
+      <div class="card-content">
+        <h2>Tomato</h2>
+        <p class="short-info">Versatile fruit-vegetable, rich in lycopene.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained sandy loam, pH 6.0–7.0.</p>
+          <p><b>Climate:</b> Warm, 21–24°C, frost-sensitive.</p>
+          <p><b>Planting:</b> Transplants, 60–90cm row spacing.</p>
+          <p><b>Irrigation:</b> Drip irrigation preferred, regular watering.</p>
+          <p><b>Harvesting:</b> 70–90 days after transplanting.</p>
+          <p><b>Yield:</b> 25–40 tons/ha.</p>
+          <p><b>Uses:</b> Fresh consumption, sauces, soups, ketchup.</p>
+          <p><b>Season:</b> Year-round in suitable climates</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Potato -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/potato.png" alt="Potato">
+      <div class="card-content">
+        <h2>Potato</h2>
+        <p class="short-info">Starchy tuber, fourth largest food crop.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained sandy loam, pH 5.0–6.5.</p>
+          <p><b>Climate:</b> Cool, 15–20°C, sensitive to heat.</p>
+          <p><b>Planting:</b> Seed tubers, 60–75cm row spacing.</p>
+          <p><b>Irrigation:</b> Critical during tuber formation.</p>
+          <p><b>Harvesting:</b> 90–120 days after planting.</p>
+          <p><b>Yield:</b> 20–30 tons/ha.</p>
+          <p><b>Uses:</b> Boiled, fried, mashed, chips, starch.</p>
+          <p><b>Season:</b> Rabi season in plains</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Onion -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/onion.png" alt="Onion">
+      <div class="card-content">
+        <h2>Onion</h2>
+        <p class="short-info">Bulb vegetable, essential in cooking worldwide.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Light loam, well-drained, pH 6.0–7.0.</p>
+          <p><b>Climate:</b> Cool to warm, 13–24°C.</p>
+          <p><b>Planting:</b> Sets or seeds, 30–45cm row spacing.</p>
+          <p><b>Irrigation:</b> Regular, stop before harvesting.</p>
+          <p><b>Harvesting:</b> 90–150 days after planting.</p>
+          <p><b>Yield:</b> 20–25 tons/ha.</p>
+          <p><b>Uses:</b> Culinary seasoning, pickles, medicinal.</p>
+          <p><b>Season:</b> Kharif and Rabi seasons</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carrot -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/carrot.png" alt="Carrot">
+      <div class="card-content">
+        <h2>Carrot</h2>
+        <p class="short-info">Root vegetable rich in beta-carotene.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Deep, loose sandy loam, pH 6.0–7.0.</p>
+          <p><b>Climate:</b> Cool, 15–20°C, tolerates light frost.</p>
+          <p><b>Planting:</b> Direct seeding, 30–45cm row spacing.</p>
+          <p><b>Irrigation:</b> Light and frequent.</p>
+          <p><b>Harvesting:</b> 70–80 days after sowing.</p>
+          <p><b>Yield:</b> 25–30 tons/ha.</p>
+          <p><b>Uses:</b> Salads, juices, soups, baby food.</p>
+          <p><b>Season:</b> Winter season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cabbage -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/cabbage.png" alt="Cabbage">
+      <div class="card-content">
+        <h2>Cabbage</h2>
+        <p class="short-info">Leafy vegetable, forms compact heads.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained loam, pH 6.0–6.5.</p>
+          <p><b>Climate:</b> Cool, 15–20°C, frost-tolerant.</p>
+          <p><b>Planting:</b> Transplants, 45–60cm spacing.</p>
+          <p><b>Irrigation:</b> Regular, avoid water stress.</p>
+          <p><b>Harvesting:</b> 70–120 days after transplanting.</p>
+          <p><b>Yield:</b> 30–40 tons/ha.</p>
+          <p><b>Uses:</b> Salads, coleslaw, cooked dishes, sauerkraut.</p>
+          <p><b>Season:</b> Winter season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cauliflower -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/cauliflower.png" alt="Cauliflower">
+      <div class="card-content">
+        <h2>Cauliflower</h2>
+        <p class="short-info">Cole crop, edible flower head (curd).</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Rich loam, pH 6.0–7.0.</p>
+          <p><b>Climate:</b> Cool, 15–20°C, sensitive to heat.</p>
+          <p><b>Planting:</b> Transplants, 45–60cm spacing.</p>
+          <p><b>Irrigation:</b> Regular, critical during curd formation.</p>
+          <p><b>Harvesting:</b> 80–120 days after transplanting.</p>
+          <p><b>Yield:</b> 20–25 tons/ha.</p>
+          <p><b>Uses:</b> Curries, soups, roasted, pickled.</p>
+          <p><b>Season:</b> Winter season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Broccoli -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/broccoli.png" alt="Broccoli">
+      <div class="card-content">
+        <h2>Broccoli</h2>
+        <p class="short-info">Nutritious green vegetable, high in vitamins.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Fertile, well-drained loam, pH 6.0–7.0.</p>
+          <p><b>Climate:</b> Cool, 18–23°C, frost-tolerant.</p>
+          <p><b>Planting:</b> Transplants, 45–60cm spacing.</p>
+          <p><b>Irrigation:</b> Regular, consistent moisture.</p>
+          <p><b>Harvesting:</b> 60–100 days after transplanting.</p>
+          <p><b>Yield:</b> 15–20 tons/ha.</p>
+          <p><b>Uses:</b> Steamed, stir-fried, salads, soups.</p>
+          <p><b>Season:</b> Cool season crop</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spinach -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/spinach.png" alt="Spinach">
+      <div class="card-content">
+        <h2>Spinach</h2>
+        <p class="short-info">Leafy green, rich in iron and vitamins.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Rich, well-drained loam, pH 6.5–7.0.</p>
+          <p><b>Climate:</b> Cool, 15–20°C, bolts in heat.</p>
+          <p><b>Planting:</b> Direct seeding, 30–45cm row spacing.</p>
+          <p><b>Irrigation:</b> Light and frequent.</p>
+          <p><b>Harvesting:</b> 40–50 days after sowing.</p>
+          <p><b>Yield:</b> 10–15 tons/ha.</p>
+          <p><b>Uses:</b> Salads, cooked dishes, smoothies.</p>
+          <p><b>Season:</b> Winter season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bell Pepper -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/pepper.png" alt="Bell Pepper">
+      <div class="card-content">
+        <h2>Bell Pepper</h2>
+        <p class="short-info">Sweet pepper, available in various colors.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained loam, pH 6.0–7.0.</p>
+          <p><b>Climate:</b> Warm, 18–27°C, frost-sensitive.</p>
+          <p><b>Planting:</b> Transplants, 45–60cm spacing.</p>
+          <p><b>Irrigation:</b> Drip irrigation, regular watering.</p>
+          <p><b>Harvesting:</b> 60–90 days after transplanting.</p>
+          <p><b>Yield:</b> 20–30 tons/ha.</p>
+          <p><b>Uses:</b> Salads, stir-fries, stuffed peppers.</p>
+          <p><b>Season:</b> Warm season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chili Pepper -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/chili-pepper.png" alt="Chili Pepper">
+      <div class="card-content">
+        <h2>Chili Pepper</h2>
+        <p class="short-info">Spicy pepper, used as spice worldwide.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained loam, pH 6.0–7.0.</p>
+          <p><b>Climate:</b> Warm, 20–30°C, frost-sensitive.</p>
+          <p><b>Planting:</b> Transplants, 45–60cm spacing.</p>
+          <p><b>Irrigation:</b> Moderate, avoid waterlogging.</p>
+          <p><b>Harvesting:</b> 70–100 days after transplanting.</p>
+          <p><b>Yield:</b> 15–25 tons/ha.</p>
+          <p><b>Uses:</b> Spice, pickles, sauces, medicinal.</p>
+          <p><b>Season:</b> Warm season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cucumber -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/cucumber.png" alt="Cucumber">
+      <div class="card-content">
+        <h2>Cucumber</h2>
+        <p class="short-info">Refreshing vegetable, high water content.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained sandy loam, pH 6.0–7.0.</p>
+          <p><b>Climate:</b> Warm, 20–30°C, frost-sensitive.</p>
+          <p><b>Planting:</b> Direct seeding or transplants, trellis supported.</p>
+          <p><b>Irrigation:</b> Regular, consistent moisture.</p>
+          <p><b>Harvesting:</b> 50–70 days after planting.</p>
+          <p><b>Yield:</b> 20–30 tons/ha.</p>
+          <p><b>Uses:</b> Salads, pickles, juices, skincare.</p>
+          <p><b>Season:</b> Warm season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eggplant (Brinjal) -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/eggplant.png" alt="Eggplant">
+      <div class="card-content">
+        <h2>Eggplant (Brinjal)</h2>
+        <p class="short-info">Purple vegetable, popular in Asian cuisine.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained loam, pH 5.5–6.5.</p>
+          <p><b>Climate:</b> Warm, 22–30°C, frost-sensitive.</p>
+          <p><b>Planting:</b> Transplants, 60–90cm spacing.</p>
+          <p><b>Irrigation:</b> Regular, critical during fruiting.</p>
+          <p><b>Harvesting:</b> 70–85 days after transplanting.</p>
+          <p><b>Yield:</b> 25–35 tons/ha.</p>
+          <p><b>Uses:</b> Curries, grilled, stuffed, pickles.</p>
+          <p><b>Season:</b> Warm season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Okra (Lady Finger) -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/okra.png" alt="Okra">
+      <div class="card-content">
+        <h2>Okra (Lady Finger)</h2>
+        <p class="short-info">Warm-season vegetable, mucilaginous pods.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained loam, pH 6.0–7.0.</p>
+          <p><b>Climate:</b> Hot, 25–35°C, frost-sensitive.</p>
+          <p><b>Planting:</b> Direct seeding, 45–60cm row spacing.</p>
+          <p><b>Irrigation:</b> Moderate, avoid waterlogging.</p>
+          <p><b>Harvesting:</b> 50–65 days after sowing.</p>
+          <p><b>Yield:</b> 10–15 tons/ha.</p>
+          <p><b>Uses:</b> Curries, fried, soups, stews.</p>
+          <p><b>Season:</b> Summer season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Peas -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/peas.png" alt="Peas">
+      <div class="card-content">
+        <h2>Peas</h2>
+        <p class="short-info">Cool-season legume, sweet edible seeds.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained loam, pH 6.0–7.5.</p>
+          <p><b>Climate:</b> Cool, 13–18°C, frost-tolerant.</p>
+          <p><b>Planting:</b> Direct seeding, trellis supported.</p>
+          <p><b>Irrigation:</b> Light and frequent.</p>
+          <p><b>Harvesting:</b> 60–70 days after sowing.</p>
+          <p><b>Yield:</b> 8–12 tons/ha.</p>
+          <p><b>Uses:</b> Fresh, frozen, canned, soups, curries.</p>
+          <p><b>Season:</b> Winter season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lettuce -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/lettuce.png" alt="Lettuce">
+      <div class="card-content">
+        <h2>Lettuce</h2>
+        <p class="short-info">Leafy green, base for salads.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Rich, well-drained loam, pH 6.0–7.0.</p>
+          <p><b>Climate:</b> Cool, 15–20°C, bolts in heat.</p>
+          <p><b>Planting:</b> Direct seeding or transplants.</p>
+          <p><b>Irrigation:</b> Light and frequent.</p>
+          <p><b>Harvesting:</b> 45–60 days after planting.</p>
+          <p><b>Yield:</b> 15–20 tons/ha.</p>
+          <p><b>Uses:</b> Salads, sandwiches, wraps, burgers.</p>
+          <p><b>Season:</b> Cool season</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="admin-panel">
+    <h2>Admin: Add New Vegetable</h2>
+    <input type="text" id="vegetableName" placeholder="Vegetable Name" required>
+    <input type="text" id="vegetableImg" placeholder="Image URL" required>
+    <input type="text" id="shortInfo" placeholder="Short Description" required>
+    <textarea id="soil" placeholder="Soil Requirements"></textarea>
+    <textarea id="climate" placeholder="Climate Requirements"></textarea>
+    <textarea id="planting" placeholder="Planting Method and Spacing"></textarea>
+    <textarea id="irrigation" placeholder="Irrigation Requirements"></textarea>
+    <textarea id="harvesting" placeholder="Harvesting Time"></textarea>
+    <textarea id="yield" placeholder="Expected Yield"></textarea>
+    <textarea id="uses" placeholder="Uses and Applications"></textarea>
+    <input type="text" id="season" placeholder="Growing Season">
+    <button id="addVegetableBtn">Add Vegetable</button>
+  </div>
+
+  <script>
+    // Toggle farming details
+    function addToggleListeners() {
+      document.querySelectorAll(".toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const details = btn.nextElementSibling;
+          if (details.style.display === "block") {
+            details.style.display = "none";
+            btn.textContent = "View Farming Info";
+          } else {
+            details.style.display = "block";
+            btn.textContent = "Hide Farming Info";
+          }
+        });
+      });
+    }
+
+    // Initialize toggle listeners
+    addToggleListeners();
+
+    // Add new vegetable dynamically
+    document.getElementById("addVegetableBtn").addEventListener("click", () => {
+      const name = document.getElementById("vegetableName").value;
+      const img = document.getElementById("vegetableImg").value;
+      const shortInfo = document.getElementById("shortInfo").value;
+      const soil = document.getElementById("soil").value;
+      const climate = document.getElementById("climate").value;
+      const planting = document.getElementById("planting").value;
+      const irrigation = document.getElementById("irrigation").value;
+      const harvesting = document.getElementById("harvesting").value;
+      const yieldInfo = document.getElementById("yield").value;
+      const uses = document.getElementById("uses").value;
+      const season = document.getElementById("season").value;
+
+      if (!name || !img || !shortInfo) {
+        alert("Please fill at least Vegetable Name, Image URL, and Short Description.");
+        return;
+      }
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${img}" alt="${name}" onerror="this.src='https://img.icons8.com/color/96/000000/vegetarian-food.png'">
+        <div class="card-content">
+          <h2>${name}</h2>
+          <p class="short-info">${shortInfo}</p>
+          <button class="toggle-btn">View Farming Info</button>
+          <div class="details">
+            ${soil ? `<p><b>Soil:</b> ${soil}</p>` : ''}
+            ${climate ? `<p><b>Climate:</b> ${climate}</p>` : ''}
+            ${planting ? `<p><b>Planting:</b> ${planting}</p>` : ''}
+            ${irrigation ? `<p><b>Irrigation:</b> ${irrigation}</p>` : ''}
+            ${harvesting ? `<p><b>Harvesting:</b> ${harvesting}</p>` : ''}
+            ${yieldInfo ? `<p><b>Yield:</b> ${yieldInfo}</p>` : ''}
+            ${uses ? `<p><b>Uses:</b> ${uses}</p>` : ''}
+            ${season ? `<p><b>Season:</b> ${season}</p>` : ''}
+          </div>
+        </div>
+      `;
+      document.getElementById("vegetableGrid").appendChild(card);
+      addToggleListeners();
+
+      // Clear form
+      document.getElementById("vegetableName").value = '';
+      document.getElementById("vegetableImg").value = '';
+      document.getElementById("shortInfo").value = '';
+      document.getElementById("soil").value = '';
+      document.getElementById("climate").value = '';
+      document.getElementById("planting").value = '';
+      document.getElementById("irrigation").value = '';
+      document.getElementById("harvesting").value = '';
+      document.getElementById("yield").value = '';
+      document.getElementById("uses").value = '';
+      document.getElementById("season").value = '';
+
+      alert("New vegetable added successfully!");
+    });
+
+    // Image error handling
+    document.addEventListener("DOMContentLoaded", function () {
+      const images = document.querySelectorAll('img');
+      images.forEach(img => {
+        img.onerror = function () {
+          this.src = 'https://img.icons8.com/color/96/000000/vegetarian-food.png';
+          this.alt = 'Vegetable Icon';
+        };
+      });
+    });
+  </script>
+
+  <!-- Back to Top -->
+  <a href="#" class="btn btn-secondary py-3 fs-4 back-to-top"
+    style="position: fixed; bottom: 20px; right: 20px; background: #4caf50; color: white; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+    <i class="bi bi-arrow-up"></i>
+  </a>
+
+  <!-- JavaScript Libraries -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/waypoints/waypoints.min.js"></script>
+  <script src="lib/counterup/counterup.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+  <!-- Template Javascript -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

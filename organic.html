@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organic Culture - Smart Farmers</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="Free HTML Templates" name="keywords">
+  <meta content="Free HTML Templates" name="description">
+
+  <!-- Favicon -->
+  <link href="img/favicon.ico" rel="icon">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Icon Font Stylesheet -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries Stylesheet -->
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Template Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f8fff8;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1,
+    h2 {
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      padding: 30px;
+      font-size: 10rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1400px;
+      margin: auto;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: 0.3s;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .card-content h2 {
+      font-size: 20px;
+      margin: 10px 0;
+      color: #1b5e20;
+    }
+
+    .short-info {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #666;
+    }
+
+    .details {
+      display: none;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: 10px;
+      color: #444;
+      text-align: left;
+    }
+
+    .toggle-btn {
+      background: #43a047;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .toggle-btn:hover {
+      background: #2e7d32;
+    }
+
+    .admin-panel {
+      max-width: 700px;
+      margin: auto;
+      background: #e8f5e9;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .admin-panel input,
+    .admin-panel textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .admin-panel button {
+      background: #388e3c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .admin-panel button:hover {
+      background: #2e7d32;
+    }
+  </style>
+
+    <!-- Authentication Script -->
+    <script src="auth.js"></script>
+    <script>
+        // Require authentication before page loads
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="top-bar">
+    <div class="top-left">
+      <img src="img/logo.png" alt="Logo" class="logo">
+      <span class="brand">Smart Farmers</span>
+    </div>
+
+    <div class="top-center">
+      <a href="live weather.html"><button id="weather-btn">🌤 Live Weather</button></a>
+    </div>
+
+    <div class="top-right">
+      <a href="ai chat.html"> <button id="voice-btn">🎤 AI Voice Assistant</button></a>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+
+        <li class="dropdown">
+          <a href="#" class="nav-link active">Farming</a>
+          <ul class="dropdown-menu">
+            <li><a href="fruitCrops.html">Fruit Crops</a></li>
+            <li><a href="fieldCrops.html">Field Crops</a></li>
+            <li><a href="vegetable.html">Vegetable Crops</a></li>
+            <li><a href="organic.html" class="active">Organic Culture</a></li>
+            <li><a href="Animal.html">Animal Farming</a></li>
+            <li><a href="water-management.html">Water Management</a></li>
+          </ul>
+        </li>
+
+        <li><a href="service.html" class="nav-link">Services</a></li>
+        <li><a href="subsidy.html" class="nav-link">Subsidy</a></li>
+        <li><a href="market_place.html" class="nav-link">Market_Place</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        
+        <li class="dropdown">
+          <a href="#" class="nav-link">Farmers</a>
+          <ul class="dropdown-menu">
+            <li><a href="Labor_log.html">Labor Job</a></li>
+            <li><a href="workers.html">Workers</a></li>
+            <li><a href="labor-profile.html">Labor_Profile</a></li>
+            <li><a href="payments.html">Payment History</a></li>
+          </ul>
+        </li>
+        
+           <li><a href="Export_Zone.html" class="nav-link">Export_Zone</a></li>
+                <li><a href="#" class="nav-link">Leaf_Disease</a></li>
+                <li><a href="#" class="nav-link">Yield_Prediction</a></li>
+
+                <!-- User Profile & Logout -->
+                <li class="dropdown">
+                    <a href="#" class="nav-link active" id="userProfileLink">
+                        <i class="fas fa-user"></i> <span id="userName">User</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" id="viewProfile">View Profile</a></li>
+                        <li><a href="#" id="logoutBtn">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+  <!-- Content Section -->
+  <h1>🌱 Organic Culture Farming Information System ♻️</h1>
+
+  <!-- Organic Practices Grid -->
+  <div class="grid" id="organicGrid">
+    <!-- Composting -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/compost.png" alt="Composting">
+      <div class="card-content">
+        <h2>Composting</h2>
+        <p class="short-info">Natural decomposition process to create nutrient-rich soil.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Method:</b> Aerobic decomposition of organic waste.</p>
+          <p><b>Materials:</b> Kitchen scraps, yard waste, manure, leaves.</p>
+          <p><b>Process:</b> Layer green and brown materials, maintain moisture.</p>
+          <p><b>Time:</b> 2-6 months for full decomposition.</p>
+          <p><b>Benefits:</b> Improves soil structure, increases nutrient content.</p>
+          <p><b>Application:</b> Mix 2-4 inches into soil before planting.</p>
+          <p><b>Best For:</b> All types of organic farming.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vermicomposting -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/worm.png" alt="Vermicomposting">
+      <div class="card-content">
+        <h2>Vermicomposting</h2>
+        <p class="short-info">Using earthworms to convert organic waste into fertilizer.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Method:</b> Worm-based decomposition system.</p>
+          <p><b>Worms:</b> Red wigglers (Eisenia fetida) most common.</p>
+          <p><b>Process:</b> Worms consume organic matter, produce castings.</p>
+          <p><b>Time:</b> 3-4 months for complete process.</p>
+          <p><b>Benefits:</b> High nutrient content, improves soil biology.</p>
+          <p><b>Application:</b> Use as top dressing or mix with soil.</p>
+          <p><b>Best For:</b> Small-scale and indoor organic farming.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Green Manure -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/wheat.png" alt="Green Manure">
+      <div class="card-content">
+        <h2>Green Manure</h2>
+        <p class="short-info">Growing plants specifically to enrich soil.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Method:</b> Growing cover crops and plowing them under.</p>
+          <p><b>Crops:</b> Legumes (clover, alfalfa), grasses (rye, oats).</p>
+          <p><b>Process:</b> Sow cover crops, grow for 4-8 weeks, till under.</p>
+          <p><b>Time:</b> 4-8 weeks growth before incorporation.</p>
+          <p><b>Benefits:</b> Adds organic matter, fixes nitrogen, prevents erosion.</p>
+          <p><b>Application:</b> Till into soil 2-3 weeks before planting.</p>
+          <p><b>Best For:</b> Improving soil fertility between cash crops.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Crop Rotation -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/crop-rotation.png" alt="Crop Rotation">
+      <div class="card-content">
+        <h2>Crop Rotation</h2>
+        <p class="short-info">Systematic changing of crops in specific sequences.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Method:</b> Rotating crops in 3-4 year cycles.</p>
+          <p><b>Sequence:</b> Legumes → Leafy crops → Fruit crops → Root crops.</p>
+          <p><b>Benefits:</b> Breaks pest cycles, improves soil health, manages nutrients.</p>
+          <p><b>Planning:</b> Consider plant families and nutrient needs.</p>
+          <p><b>Common Rotation:</b> Beans → Lettuce → Tomatoes → Carrots.</p>
+          <p><b>Application:</b> Plan 3-4 year rotation schedule.</p>
+          <p><b>Best For:</b> All organic farming systems.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Natural Pest Control -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/ladybug.png" alt="Natural Pest Control">
+      <div class="card-content">
+        <h2>Natural Pest Control</h2>
+        <p class="short-info">Using biological methods to manage pests.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Methods:</b> Biological control, companion planting, barriers.</p>
+          <p><b>Beneficial Insects:</b> Ladybugs, lacewings, parasitic wasps.</p>
+          <p><b>Companion Plants:</b> Marigolds, basil, garlic, nasturtiums.</p>
+          <p><b>Natural Sprays:</b> Neem oil, garlic spray, soap solution.</p>
+          <p><b>Benefits:</b> No chemical residues, preserves beneficial insects.</p>
+          <p><b>Application:</b> Apply sprays early morning or late evening.</p>
+          <p><b>Best For:</b> Organic pest management.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Organic Fertilizers -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/fertilizer.png" alt="Organic Fertilizers">
+      <div class="card-content">
+        <h2>Organic Fertilizers</h2>
+        <p class="short-info">Natural materials that provide nutrients to plants.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Types:</b> Animal manure, bone meal, fish emulsion, seaweed.</p>
+          <p><b>NPK Values:</b> Varies by source (manure: 1-1-1, bone meal: 4-12-0).</p>
+          <p><b>Application:</b> Side dressing, broadcasting, liquid application.</p>
+          <p><b>Timing:</b> Apply before planting and during growth stages.</p>
+          <p><b>Benefits:</b> Slow release, improves soil structure.</p>
+          <p><b>Preparation:</b> Compost manure before use to prevent burning.</p>
+          <p><b>Best For:</b> All organic nutrient management.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Biodynamic Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/sun.png" alt="Biodynamic Farming">
+      <div class="card-content">
+        <h2>Biodynamic Farming</h2>
+        <p class="short-info">Holistic approach treating farm as living organism.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Principles:</b> Cosmic rhythms, farm individuality, closed system.</p>
+          <p><b>Preparations:</b> BD500-508 using herbs, minerals, manure.</p>
+          <p><b>Calendar:</b> Planting by moon phases and planetary positions.</p>
+          <p><b>Benefits:</b> Enhanced soil life, improved crop quality.</p>
+          <p><b>Certification:</b> Demeter certification required.</p>
+          <p><b>Application:</b> Follow biodynamic calendar and preparations.</p>
+          <p><b>Best For:</b> Premium organic produce markets.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- No-Till Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/no-tillage.png" alt="No-Till Farming">
+      <div class="card-content">
+        <h2>No-Till Farming</h2>
+        <p class="short-info">Growing crops without disturbing soil through tillage.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Method:</b> Minimal soil disturbance, surface mulch.</p>
+          <p><b>Tools:</b> No-till drill, roller-crimper for cover crops.</p>
+          <p><b>Benefits:</b> Reduces erosion, improves soil structure, saves fuel.</p>
+          <p><b>Mulch:</b> Use straw, leaves, or cover crop residue.</p>
+          <p><b>Weed Control:</b> Mulch, cover crops, timely planting.</p>
+          <p><b>Application:</b> Direct seed into previous crop residue.</p>
+          <p><b>Best For:</b> Large-scale organic grain production.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Permaculture -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/permaculture.png" alt="Permaculture">
+      <div class="card-content">
+        <h2>Permaculture</h2>
+        <p class="short-info">Design system creating sustainable human habitats.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Principles:</b> Observe and interact, catch and store energy.</p>
+          <p><b>Design:</b> Zoning, stacking functions, edge effects.</p>
+          <p><b>Elements:</b> Food forests, swales, keyline design.</p>
+          <p><b>Benefits:</b> Creates self-sustaining systems, high biodiversity.</p>
+          <p><b>Implementation:</b> Start small, observe patterns, build gradually.</p>
+          <p><b>Application:</b> Integrated systems of plants, animals, structures.</p>
+          <p><b>Best For:</b> Sustainable homesteads and small farms.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aquaponics -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/aquaponics.png" alt="Aquaponics">
+      <div class="card-content">
+        <h2>Aquaponics</h2>
+        <p class="short-info">Combining aquaculture with hydroponics in symbiotic system.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>System:</b> Fish waste provides nutrients for plants.</p>
+          <p><b>Components:</b> Fish tank, grow beds, water pump, biofilter.</p>
+          <p><b>Fish:</b> Tilapia, trout, catfish, ornamental fish.</p>
+          <p><b>Plants:</b> Leafy greens, herbs, tomatoes, cucumbers.</p>
+          <p><b>Benefits:</b> Water efficient, no chemical fertilizers needed.</p>
+          <p><b>Maintenance:</b> Monitor pH, ammonia, nitrite levels.</p>
+          <p><b>Best For:</b> Urban farming, limited space situations.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bee Keeping (Apiculture) -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/bee.png" alt="Bee Keeping">
+      <div class="card-content">
+        <h2>Bee Keeping (Apiculture)</h2>
+        <p class="short-info">Maintaining honey bee colonies for pollination and products.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Equipment:</b> Hives, frames, smoker, bee suit, extractor.</p>
+          <p><b>Bees:</b> Italian, Carniolan, or local honey bee varieties.</p>
+          <p><b>Benefits:</b> Pollination, honey, wax, propolis, royal jelly.</p>
+          <p><b>Management:</b> Regular inspection, swarm control, disease prevention.</p>
+          <p><b>Products:</b> Honey, beeswax, pollen, propolis, royal jelly.</p>
+          <p><b>Integration:</b> Place hives near flowering crops.</p>
+          <p><b>Best For:</b> Farms with flowering crops needing pollination.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mushroom Cultivation -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/mushroom.png" alt="Mushroom Cultivation">
+      <div class="card-content">
+        <h2>Mushroom Cultivation</h2>
+        <p class="short-info">Growing edible and medicinal fungi organically.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Types:</b> Oyster, shiitake, button, medicinal mushrooms.</p>
+          <p><b>Substrate:</b> Straw, sawdust, wood logs, agricultural waste.</p>
+          <p><b>Process:</b> Substrate preparation, inoculation, incubation, fruiting.</p>
+          <p><b>Environment:</b> Controlled temperature, humidity, light conditions.</p>
+          <p><b>Benefits:</b> High value crop, uses waste materials.</p>
+          <p><b>Harvest:</b> Multiple flushes over several weeks.</p>
+          <p><b>Best For:</b> Small-scale, high-value organic production.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seed Saving -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/seeds.png" alt="Seed Saving">
+      <div class="card-content">
+        <h2>Seed Saving</h2>
+        <p class="short-info">Preserving heirloom and open-pollinated seeds.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Types:</b> Heirloom, open-pollinated, landrace varieties.</p>
+          <p><b>Methods:</b> Isolation, selection, proper harvesting, storage.</p>
+          <p><b>Isolation:</b> Distance or timing to prevent cross-pollination.</p>
+          <p><b>Storage:</b> Cool, dry, dark conditions in airtight containers.</p>
+          <p><b>Benefits:</b> Preserves biodiversity, adapts to local conditions.</p>
+          <p><b>Viability:</b> 1-5 years depending on species and storage.</p>
+          <p><b>Best For:</b> Organic farmers wanting independence from seed companies.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rainwater Harvesting -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/rainwater-harvesting.png" alt="Rainwater Harvesting">
+      <div class="card-content">
+        <h2>Rainwater Harvesting</h2>
+        <p class="short-info">Collecting and storing rainwater for agricultural use.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Methods:</b> Rooftop collection, surface runoff, pond construction.</p>
+          <p><b>Storage:</b> Tanks, barrels, ponds, underground cisterns.</p>
+          <p><b>Filtration:</b> First-flush diverters, mesh filters, sand filters.</p>
+          <p><b>Benefits:</b> Reduces water bills, chemical-free water for plants.</p>
+          <p><b>Calculation:</b> Catchment area × Rainfall × Collection efficiency.</p>
+          <p><b>Application:</b> Irrigation, livestock, aquaculture.</p>
+          <p><b>Best For:</b> Areas with seasonal rainfall patterns.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Natural Building -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/eco-house.png" alt="Natural Building">
+      <div class="card-content">
+        <h2>Natural Building</h2>
+        <p class="short-info">Using natural materials for farm infrastructure.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Materials:</b> Adobe, cob, straw bale, rammed earth, bamboo.</p>
+          <p><b>Structures:</b> Greenhouses, sheds, animal housing, homes.</p>
+          <p><b>Benefits:</b> Low environmental impact, thermal mass, local materials.</p>
+          <p><b>Techniques:</b> Natural plastering, thatching, passive solar design.</p>
+          <p><b>Design:</b> Consider orientation, ventilation, natural lighting.</p>
+          <p><b>Application:</b> Farm buildings, storage, processing areas.</p>
+          <p><b>Best For:</b> Creating sustainable farm infrastructure.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="admin-panel">
+    <h2>Admin: Add New Organic Practice</h2>
+    <input type="text" id="practiceName" placeholder="Practice Name" required>
+    <input type="text" id="practiceImg" placeholder="Image URL" required>
+    <input type="text" id="shortInfo" placeholder="Short Description" required>
+    <textarea id="method" placeholder="Method/Technique"></textarea>
+    <textarea id="materials" placeholder="Materials/Resources Needed"></textarea>
+    <textarea id="process" placeholder="Process/Steps"></textarea>
+    <textarea id="time" placeholder="Time Required"></textarea>
+    <textarea id="benefits" placeholder="Benefits"></textarea>
+    <textarea id="application" placeholder="Application/Use"></textarea>
+    <input type="text" id="bestFor" placeholder="Best For (Type of Farming)">
+    <button id="addPracticeBtn">Add Organic Practice</button>
+  </div>
+
+  <script>
+    // Toggle details
+    function addToggleListeners() {
+      document.querySelectorAll(".toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const details = btn.nextElementSibling;
+          if (details.style.display === "block") {
+            details.style.display = "none";
+            btn.textContent = "View Details";
+          } else {
+            details.style.display = "block";
+            btn.textContent = "Hide Details";
+          }
+        });
+      });
+    }
+
+    // Initialize toggle listeners
+    addToggleListeners();
+
+    // Add new organic practice dynamically
+    document.getElementById("addPracticeBtn").addEventListener("click", () => {
+      const name = document.getElementById("practiceName").value;
+      const img = document.getElementById("practiceImg").value;
+      const shortInfo = document.getElementById("shortInfo").value;
+      const method = document.getElementById("method").value;
+      const materials = document.getElementById("materials").value;
+      const process = document.getElementById("process").value;
+      const time = document.getElementById("time").value;
+      const benefits = document.getElementById("benefits").value;
+      const application = document.getElementById("application").value;
+      const bestFor = document.getElementById("bestFor").value;
+
+      if (!name || !img || !shortInfo) {
+        alert("Please fill at least Practice Name, Image URL, and Short Description.");
+        return;
+      }
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${img}" alt="${name}" onerror="this.src='https://img.icons8.com/color/96/000000/leaf.png'">
+        <div class="card-content">
+          <h2>${name}</h2>
+          <p class="short-info">${shortInfo}</p>
+          <button class="toggle-btn">View Details</button>
+          <div class="details">
+            ${method ? `<p><b>Method:</b> ${method}</p>` : ''}
+            ${materials ? `<p><b>Materials:</b> ${materials}</p>` : ''}
+            ${process ? `<p><b>Process:</b> ${process}</p>` : ''}
+            ${time ? `<p><b>Time:</b> ${time}</p>` : ''}
+            ${benefits ? `<p><b>Benefits:</b> ${benefits}</p>` : ''}
+            ${application ? `<p><b>Application:</b> ${application}</p>` : ''}
+            ${bestFor ? `<p><b>Best For:</b> ${bestFor}</p>` : ''}
+          </div>
+        </div>
+      `;
+      document.getElementById("organicGrid").appendChild(card);
+      addToggleListeners();
+
+      // Clear form
+      document.getElementById("practiceName").value = '';
+      document.getElementById("practiceImg").value = '';
+      document.getElementById("shortInfo").value = '';
+      document.getElementById("method").value = '';
+      document.getElementById("materials").value = '';
+      document.getElementById("process").value = '';
+      document.getElementById("time").value = '';
+      document.getElementById("benefits").value = '';
+      document.getElementById("application").value = '';
+      document.getElementById("bestFor").value = '';
+      
+      alert("New organic practice added successfully!");
+    });
+
+    // Image error handling
+    document.addEventListener("DOMContentLoaded", function() {
+      const images = document.querySelectorAll('img');
+      images.forEach(img => {
+        img.onerror = function() {
+          this.src = 'https://img.icons8.com/color/96/000000/leaf.png';
+          this.alt = 'Organic Icon';
+        };
+      });
+    });
+  </script>
+
+  <!-- Back to Top -->
+  <a href="#" class="btn btn-secondary py-3 fs-4 back-to-top" style="position: fixed; bottom: 20px; right: 20px; background: #4caf50; color: white; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+    <i class="bi bi-arrow-up"></i>
+  </a>
+
+  <!-- JavaScript Libraries -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/waypoints/waypoints.min.js"></script>
+  <script src="lib/counterup/counterup.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+  <!-- Template Javascript -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

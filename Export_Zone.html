@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export Zone Dashboard</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="Free HTML Templates" name="keywords">
+  <meta content="Free HTML Templates" name="description">
+
+  <!-- Favicon -->
+  <link href="img/favicon.ico" rel="icon">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Icon Font Stylesheet -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries Stylesheet -->
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Template Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              fontFamily: {
+                sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto']
+              },
+              boxShadow: {
+                soft: '0 10px 30px rgba(0,0,0,0.08)',
+                lift: '0 12px 40px rgba(46,125,50,0.25)'
+              },
+              colors: {
+                primary: {
+                  50: '#e8f5e9',
+                  100: '#c8e6c9',
+                  200: '#a5d6a7',
+                  300: '#81c784',
+                  400: '#66bb6a',
+                  500: '#4caf50',
+                  600: '#43a047',
+                  700: '#388e3c',
+                  800: '#2e7d32',
+                  900: '#1b5e20',
+                }
+              }
+            }
+          }
+        }
+    </script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --ring: 0 0 0 3px rgba(46, 125, 50, 0.35);
+        }
+        
+        .tab-btn {
+            border-radius: 0.75rem;
+            padding: 0.6rem 0.9rem;
+            font-size: 0.95rem;
+            background: #e8f5e9;
+            color: #1b5e20;
+            border: 1px solid #a5d6a7;
+            transition: all .15s ease;
+        }
+        .tab-btn:hover { filter: brightness(0.98); }
+        .tab-active {
+            background: #2e7d32 !important;
+            color: #fff !important;
+            border-color: #2e7d32 !important;
+        }
+        
+        .input {
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 0.75rem;
+            padding: 0.7rem 1rem;
+            outline: none;
+            background: #fff;
+            font-size: 0.9rem;
+        }
+        .input:focus {
+            box-shadow: var(--ring);
+            border-color: #2e7d32;
+        }
+        
+        .label {
+            display: block;
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+        
+        .card {
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            border-radius: 999px;
+            padding: .25rem .6rem;
+            font-size: .8rem;
+            font-weight: 600;
+        }
+        .badge-primary {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+        
+        .btn-primary {
+            background: #2e7d32;
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.75rem;
+            border: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .btn-primary:hover {
+            background: #1b5e20;
+            transform: translateY(-1px);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th {
+            background-color: #f0f9f0;
+            color: #1b5e20;
+            font-weight: 600;
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 2px solid #d1fae5;
+            font-size: 0.85rem;
+        }
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.9rem;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <header class="top-bar">
+        <div class="top-left">
+          <img src="img/logo.png" alt="Logo" class="logo">
+          <span class="brand">Smart Farmers</span>
+        </div>
+    
+        <div class="top-center">
+          <a href="live weather.html"><button id="weather-btn">🌤 Live Weather</button></a>
+        </div>
+    
+        <div class="top-right">
+          <a href="ai chat.html"> <button id="voice-btn">🎤 AI Voice Assistant</button></a>
+        </div>
+      </header>
+    
+      <!-- Navigation Bar -->
+      <nav class="navbar">
+        <div class="nav-container">
+          <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+    
+            <li class="dropdown">
+              <a href="#" class="nav-link active">Farming</a>
+              <ul class="dropdown-menu">
+                <li><a href="fruitCrops.html">Fruit Crops</a></li>
+                <li><a href="fieldCrops.html" class="active">Field Crops</a></li>
+                <li><a href="vegetable.html">Vegetable Crops</a></li>
+                <li><a href="organic.html">Organic Culture</a></li>
+                <li><a href="Animal.html">Animal Farming</a></li>
+                <li><a href="water-management.html">Water Management</a></li>
+              </ul>
+            </li>
+    
+            <li><a href="service.html" class="nav-link">Services</a></li>
+            <li><a href="subsidy.html" class="nav-link">Subsidy</a></li>
+            <li><a href="market_place.html" class="nav-link">Market_Place</a></li>
+            <li><a href="blog.html" class="nav-link">Blog</a></li>
+            
+            <li class="dropdown">
+              <a href="#" class="nav-link">Farmers</a>
+              <ul class="dropdown-menu">
+                <li><a href="Labor_log.html">Labor Job</a></li>
+                <li><a href="workers.html">Workers</a></li>
+                <li><a href="labor-profile.html">Labor_Profile</a></li>
+                <li><a href="payments.html">Payment History</a></li>
+              </ul>
+            </li>
+            
+               <li><a href="Export_Zone.html" class="nav-link">Export_Zone</a></li>
+                    <li><a href="#" class="nav-link">Leaf_Disease</a></li>
+                    <li><a href="#" class="nav-link">Yield_Prediction</a></li>
+    
+                    <!-- User Profile & Logout -->
+                    <li class="dropdown">
+                        <a href="#" class="nav-link active" id="userProfileLink">
+                            <i class="fas fa-user"></i> <span id="userName">User</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#" id="viewProfile">View Profile</a></li>
+                            <li><a href="#" id="logoutBtn">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    <!-- Header -->
+    <header class="relative overflow-hidden">
+        <div class="absolute inset-0 -z-10 bg-gradient-to-br from-primary-700 via-primary-600 to-primary-800"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shadow-soft">
+                        <i class="fas fa-globe-americas text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-white drop-shadow">Export Zone Dashboard</h1>
+                        <p class="text-white/90">Discover market opportunities for agricultural exports</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button class="px-3 py-2 rounded-xl bg-white/15 text-white hover:bg-white/25 text-sm">Help</button>
+                    <button class="px-3 py-2 rounded-xl bg-white text-primary-800 hover:bg-primary-50 text-sm shadow-soft">Admin</button>
+                </div>
+            </div>
+            
+            <!-- Steps -->
+            <div class="mt-4 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="rounded-2xl bg-white/10 backdrop-blur p-4 text-white shadow-soft">
+                    <div class="text-lg font-semibold">1) Find Opportunities</div>
+                    <div class="text-white/90 text-sm">Explore export-ready products</div>
+                </div>
+                <div class="rounded-2xl bg-white/10 backdrop-blur p-4 text-white shadow-soft">
+                    <div class="text-lg font-semibold">2) Submit Tasks</div>
+                    <div class="text-white/90 text-sm">Complete export documentation</div>
+                </div>
+                <div class="rounded-2xl bg-white/10 backdrop-blur p-4 text-white shadow-soft">
+                    <div class="text-lg font-semibold">3) Track Compliance</div>
+                    <div class="text-white/90 text-sm">Monitor federal regulations</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-24">
+        <!-- Tabs -->
+        <div class="bg-white rounded-2xl shadow-soft p-3 sm:p-4 mb-6">
+            <div class="flex flex-wrap items-center gap-2">
+                <button data-tab="export-products" class="tab-btn tab-active">📦 Export Products</button>
+                <button data-tab="export-tasks" class="tab-btn">📝 Export Tasks</button>
+                <button data-tab="compliance" class="tab-btn">📊 Federal Compliance</button>
+                <button data-tab="analytics" class="tab-btn">📈 Export Analytics</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Export Zone Card -->
+                <div class="card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold flex items-center gap-2"><i class="fas fa-globe-americas text-primary-700"></i> Export Zone</h2>
+                        <span class="badge badge-primary">Active</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">Discover market opportunity opportunities for agricultural exports.</p>
+                    
+                    <!-- Product Highlight -->
+                    <div class="bg-gradient-to-r from-primary-50 to-green-50 border-l-4 border-primary-500 p-4 rounded-r-lg mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-primary-800">Fresh Mango (Cigarette Variety)</h3>
+                            <span class="text-sm font-medium text-primary-700">Premium Quality</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                            <div>
+                                <div class="text-xs text-gray-500 mb-1">Product Code</div>
+                                <div class="font-semibold">12.5Mango</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 mb-1">Price Range</div>
+                                <div class="font-semibold">$0.9 - $1000/kg</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 mb-1">Weekly Volume</div>
+                                <div class="font-semibold">1.2 tons/week</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <div class="text-xs text-gray-500 mb-1">Seller</div>
+                                <div class="font-medium">Auction LoLB</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 mb-1">Auction Time</div>
+                                <div class="font-medium">11:15:00 - 10:30</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Export Ready Products Table -->
+                    <h3 class="font-bold text-lg mb-4">Export Ready Products</h3>
+                    <div class="overflow-x-auto">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price Range</th>
+                                    <th>Volume</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-medium">Fresh Mango (Cigarette)<br><span class="text-sm text-gray-500">12.5Mango</span></td>
+                                    <td>$0.9 - $1000</td>
+                                    <td>1.2 tons/week</td>
+                                    <td><span class="badge badge-primary">Ready</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Organic Basmati Rice<br><span class="text-sm text-gray-500">BR-45</span></td>
+                                    <td>$2.5 - $45</td>
+                                    <td>5.8 tons/week</td>
+                                    <td><span class="badge badge-primary">Ready</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Premium Tea Leaves<br><span class="text-sm text-gray-500">TL-2025</span></td>
+                                    <td>$8.9 - $120</td>
+                                    <td>2.1 tons/week</td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">Sundarban Honey<br><span class="text-sm text-gray-500">HNY-001</span></td>
+                                    <td>$15 - $85</td>
+                                    <td>0.8 tons/week</td>
+                                    <td><span class="badge badge-primary">Ready</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-gradient-to-r from-green-50 to-emerald-100 rounded-lg border border-green-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm text-gray-600">Total Export Value</div>
+                                <div class="text-2xl font-bold text-primary-800">$45,820.50</div>
+                            </div>
+                            <button class="btn-primary">
+                                <i class="fas fa-chart-bar"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Transatlantic Export Goods -->
+                <div class="card">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fas fa-ship text-primary-700"></i> Transatlantic Export Goods</h2>
+                    
+                    <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-4 rounded-lg border border-blue-200 mb-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                            <div>
+                                <div class="text-xs text-gray-500 mb-1">Product</div>
+                                <div class="font-semibold">12.5Mango</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 mb-1">Price Range</div>
+                                <div class="font-semibold">$0.9 - $1000/kg</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 mb-1">Volume</div>
+                                <div class="font-semibold">1.2 tons/week</div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-gray-500 mb-1">Sales Details</div>
+                            <div class="font-medium">Clear price LoLB | 11:15:00-10:30</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-100 rounded-lg border border-blue-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm text-gray-600">Transatlantic Sales</div>
+                                <div class="text-2xl font-bold text-blue-800">$28,450.00</div>
+                            </div>
+                            <button class="btn-primary" style="background: #2563eb;">
+                                <i class="fas fa-file-export"></i> Export Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Power Office -->
+                <div class="card bg-gradient-to-br from-primary-50 to-green-50 border border-primary-200">
+                    <div class="text-center p-6">
+                        <div class="w-16 h-16 rounded-full bg-primary-100 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-building text-primary-700 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary-800 mb-2">Power Office</h3>
+                        <p class="text-gray-600">Centralized export management and coordination hub for agricultural products</p>
+                        <button class="btn-primary mt-4">
+                            <i class="fas fa-door-open"></i> Access Portal
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="space-y-6">
+                <!-- Your Product Card -->
+                <div class="card">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fas fa-box-open text-primary-700"></i> Your Product Management</h2>
+                    <p class="text-gray-600 mb-6">Discover conflict-open-to-use apps provides export management tools.</p>
+                    
+                    <!-- Export Task Section -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-lg">Export Task (MERGE FUNCTION)</h3>
+                            <span class="badge badge-warning">Pending</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">Ultimate and accurate access to the client for export processing.</p>
+                        
+                        <div class="overflow-x-auto mb-6">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="font-medium">Country</td>
+                                        <td><span class="text-gray-500">Select below</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-medium">Country Business Log</td>
+                                        <td class="text-primary-600 font-medium">Earning Print</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-medium">Parameter ID</td>
+                                        <td><span class="text-gray-500">Enter below</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-medium">Exporter Name</td>
+                                        <td><span class="text-gray-500">Enter below</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Form -->
+                        <div class="space-y-4">
+                            <div>
+                                <label class="label" for="country">Destination Country</label>
+                                <select id="country" class="input">
+                                    <option value="">Select a country</option>
+                                    <option value="us">United States</option>
+                                    <option value="uk">United Kingdom</option>
+                                    <option value="de">Germany</option>
+                                    <option value="fr">France</option>
+                                    <option value="jp">Japan</option>
+                                    <option value="sa">Saudi Arabia</option>
+                                    <option value="ae">United Arab Emirates</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="label" for="business-log">Country Business Log</label>
+                                <input type="text" id="business-log" class="input" placeholder="Enter business log details">
+                            </div>
+                            
+                            <div>
+                                <label class="label" for="parameter-id">Export Parameter ID</label>
+                                <input type="text" id="parameter-id" class="input" placeholder="Enter parameter ID">
+                            </div>
+                            
+                            <div>
+                                <label class="label" for="name">Exporter Name</label>
+                                <input type="text" id="name" class="input" placeholder="Enter your name">
+                            </div>
+                            
+                            <button id="submitTask" class="btn-primary w-full mt-2">
+                                <i class="fas fa-paper-plane"></i> Submit Export Task
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Federal Action Card -->
+                <div class="card">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fas fa-chart-line text-primary-700"></i> Federal Compliance Action</h2>
+                    <p class="text-gray-600 mb-6">Use this data for federal compliance and international trade regulations.</p>
+                    
+                    <div class="p-4 bg-yellow-50 border border-yellow-200 rounded-lg mb-6">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-exclamation-triangle text-yellow-500 mt-1"></i>
+                            <div>
+                                <div class="font-medium text-yellow-800 mb-1">Compliance Notice</div>
+                                <p class="text-sm text-yellow-700">Export data analysis and federal compliance actions for international trade. Ensure all documents meet regulatory requirements.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <div class="text-sm text-gray-500 mb-1">Pending Reviews</div>
+                            <div class="text-2xl font-bold text-primary-800">12</div>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <div class="text-sm text-gray-500 mb-1">Completed</div>
+                            <div class="text-2xl font-bold text-green-600">48</div>
+                        </div>
+                    </div>
+                    
+                    <button id="downloadReport" class="btn-primary w-full">
+                        <i class="fas fa-download"></i> Download Federal Report
+                    </button>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="card">
+                    <h3 class="font-bold text-lg mb-4">Export Quick Stats</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
+                                    <i class="fas fa-box text-primary-700"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Active Products</div>
+                                    <div class="font-bold">18</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                    <i class="fas fa-plane text-blue-700"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Ongoing Exports</div>
+                                    <div class="font-bold">7</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+                                    <i class="fas fa-check-circle text-green-700"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Completed This Month</div>
+                                    <div class="font-bold">23</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-800 text-white py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="mb-2">© 2025 Smart Farmers Export Zone | About | Support | Contact</p>
+                <p class="text-sm text-primary-200">Agricultural Export Management System</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+                btn.classList.add('tab-active');
+                // In a real app, you would show/hide content based on the tab
+            });
+        });
+        
+        // Form submission handling
+        document.getElementById('submitTask').addEventListener('click', function() {
+            const country = document.getElementById('country').value;
+            const businessLog = document.getElementById('business-log').value;
+            const parameterId = document.getElementById('parameter-id').value;
+            const name = document.getElementById('name').value;
+            
+            if (!country || !businessLog || !parameterId || !name) {
+                showNotification('Please fill in all fields before submitting the export task.', 'warning');
+                return;
+            }
+            
+            // Simulate form submission
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                showNotification('Export task submitted successfully!', 'success');
+                this.innerHTML = originalText;
+                this.disabled = false;
+                
+                // Reset form
+                document.getElementById('country').value = '';
+                document.getElementById('business-log').value = '';
+                document.getElementById('parameter-id').value = '';
+                document.getElementById('name').value = '';
+            }, 1500);
+        });
+        
+        // Download report button
+        document.getElementById('downloadReport').addEventListener('click', function() {
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                showNotification('Federal report downloaded successfully!', 'success');
+                this.innerHTML = originalText;
+                this.disabled = false;
+            }, 1200);
+        });
+        
+        // Notification function
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed bottom-4 right-4 px-6 py-4 rounded-lg shadow-lift z-50 transform transition-all duration-300 ${
+                type === 'success' ? 'bg-green-500 text-white' : 
+                type === 'warning' ? 'bg-yellow-500 text-white' : 
+                'bg-primary-600 text-white'
+            }`;
+            notification.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Add to page
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Add hover effect to table rows
+        const tableRows = document.querySelectorAll('tbody tr');
+        tableRows.forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = '#f0f9f0';
+            });
+            
+            row.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '';
+            });
+        });
+        
+        // Initialize with some sample data
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simulate loading data
+            setTimeout(() => {
+                showNotification('Export dashboard loaded successfully!', 'success');
+            }, 500);
+        });
+    </script>
+</body>
+</html>

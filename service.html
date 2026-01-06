@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Authentication Script -->
+    <script src="auth.js"></script>
+    <script>
+        // Require authentication before page loads
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- -------------------farming----------------------- -->
+    <header class="top-bar">
+        <div class="top-left">
+            <img src="img/logo.png" alt="Logo" class="logo">
+            <span class="brand">Smart Farmers</span>
+        </div>
+
+        <div class="top-center">
+            <a href="live weather.html"><button id="weather-btn">🌤 Live Weather</button></a>
+
+        </div>
+
+        <div class="top-right">
+            <a href="ai chat.html"> <button id="voice-btn">🎤 AI Voice Assistant</button></a>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+
+                <li class="dropdown">
+                    <a href="#" class="nav-link active">Farming</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="fruitCrops.html">Fruit Crops</a></li>
+                        <li><a href="fieldCrops.html">Field Crops</a></li>
+                        <li><a href="vegetable.html">Vegetable Crops</a></li>
+                        <li><a href="organic.html">Organic Culture</a></li>
+                        <li><a href="Animal.html">Animal Farming</a></li>
+                        <li><a href="water-management.html">Water Management</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="service.html" class="nav-link">Services</a></li>
+                <li><a href="subsidy.html" class="nav-link">Subsidy</a></li>
+                <li><a href="market_place.html" class="nav-link">Market_Place</a></li>
+
+                <!-- <li class="dropdown">
+                    <a href="#" class="nav-link active">Market_place</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="seller.html">Seller</a></li>
+                        <li><a href="buyer.html">Buyer</a></li>
+                    </ul>
+                </li> -->
+
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link active">Farmers</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="Labor_log.html">Labor Job </a></li>
+                        <li><a href="workers.html">Workers</a></li>
+                        <li><a href="labor-profile.html">Labor_Profile</a></li>
+                        <li><a href="payments.html">Payment History</a></li>
+                    </ul>
+                </li>
+                <li><a href="Export_Zone.html" class="nav-link">Export_Zone</a></li>
+                <li><a href="#" class="nav-link">Leaf_Disease</a></li>
+                <li><a href="#" class="nav-link">Yield_Prediction</a></li>
+
+                <!-- User Profile & Logout -->
+                <li class="dropdown">
+                    <a href="#" class="nav-link active" id="userProfileLink">
+                        <i class="fas fa-user"></i> <span id="userName">User</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" id="viewProfile">View Profile</a></li>
+                        <li><a href="#" id="logoutBtn">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="services-section">
+        <div class="container">
+            <header class="services-header">
+                <h1 class="title">Our Services</h1>
+                <p class="lead">Practical, modern solutions for farmers, markets and communities.</p>
+
+                <nav class="filters" role="tablist" aria-label="Service categories">
+                    <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+                    <button class="filter" data-filter="farm" role="tab">Farming</button>
+                    <button class="filter" data-filter="market" role="tab">Marketplace</button>
+                    <button class="filter" data-filter="support" role="tab">Support</button>
+                </nav>
+            </header>
+
+            <section id="servicesGrid" class="services-grid" aria-live="polite">
+                <!-- Card 1 - Left aligned -->
+                <article class="service-card left" data-category="farm" data-title="Crop Advisor"
+                    data-desc="AI-based crop diagnostics and step-by-step treatment plans to boost yield and reduce losses. Our Crop Advisor service uses advanced machine learning algorithms to analyze crop health, identify diseases and pests, and provide personalized recommendations for optimal growth. With real-time monitoring and predictive analytics, farmers can prevent issues before they become major problems."
+                    data-img="https://picsum.photos/id/1020/900/600" tabindex="0">
+                    <div class="card-media" aria-hidden="true">
+                        <img src="https://ag.trimble.com/hs-fs/hubfs/TABS/TABS%20-%20Advisors%20General/FB-farmer-and-advisor-in-field-2-858831-edited.jpg?width=651&name=FB-farmer-and-advisor-in-field-2-858831-edited.jpg"
+                            alt="Agricultural field with crops">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Crop Advisor</h3>
+                        <p class="card-text">Get pest & disease guidance and optimized planting schedules. Our
+                            AI-powered system analyzes soil conditions, weather patterns, and crop health to provide
+                            personalized recommendations for maximizing your yield while minimizing resource usage.</p>
+                        <div class="card-actions">
+                            <button class="btn primary js-open" type="button">Learn more</button>
+                            <button class="btn ghost" type="button">Contact</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 - Right aligned -->
+                <article class="service-card right" data-category="market" data-title="Market Connect"
+                    data-desc="Direct marketplace for selling produce — transparent pricing and farmer-first fees. Our platform connects farmers directly with buyers, eliminating middlemen and ensuring fair prices. With real-time market data, logistics support, and secure payment processing, we make selling your produce easier and more profitable than ever before."
+                    data-img="https://picsum.photos/id/1040/900/600" tabindex="0">
+                    <div class="card-media" aria-hidden="true">
+                        <img src="https://www.tbsnews.net/sites/default/files/styles/infograph/public/images/2025/12/27/deshi_farmer_photo_noor_2_0.jpg"
+                            alt="Farmers market with fresh produce">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M3 7h18v10H3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M16 3l-1 4M8 3l1 4" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Market Connect</h3>
+                        <p class="card-text">List produce, negotiate, and ship — all from one platform. Access a
+                            nationwide network of buyers, set your prices, and manage transactions with our easy-to-use
+                            tools designed specifically for agricultural producers.</p>
+                        <div class="card-actions">
+                            <button class="btn ghost" type="button">Sign up</button>
+                            <button class="btn primary js-open" type="button">Learn more</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 - Left aligned -->
+                <article class="service-card left" data-category="support" data-title="24/7 Support"
+                    data-desc="Phone and in-app support with local language help and emergency assistance. Our team of agricultural experts is available around the clock to help you with any questions or issues. Whether you need technical support, agricultural advice, or help with our platform, we're here for you whenever you need us."
+                    data-img="https://picsum.photos/id/1011/900/600" tabindex="0">
+                    <div class="card-media" aria-hidden="true">
+                        <img src="https://apparelresources.com/wp-content/uploads/2025/07/Bangladesh-RMG-exports-total-US-2.79-billion-.jpg"
+                            alt="Support agent helping farmer">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 2a10 10 0 1 0 0 20" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                                <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">24/7 Export/Inport</h3>
+                        <p class="card-text">Live help and guides — get answers when you need them most. Our
+                            multi-lingual support team includes agricultural experts who understand your specific
+                            challenges and can provide practical solutions tailored to your operation.</p>
+                        <div class="card-actions">
+                            <button class="btn primary js-open" type="button">Learn more</button>
+                            <button class="btn ghost" type="button">Call us</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4 - Right aligned -->
+                <article class="service-card right" data-category="market" data-title="Market Connect"
+                    data-desc="Direct marketplace for selling produce — transparent pricing and farmer-first fees. Our platform connects farmers directly with buyers, eliminating middlemen and ensuring fair prices. With real-time market data, logistics support, and secure payment processing, we make selling your produce easier and more profitable than ever before."
+                    data-img="https://picsum.photos/id/1040/900/600" tabindex="0">
+                    <div class="card-media" aria-hidden="true">
+                        <img src="https://businessinspection.com.bd/wp-content/uploads/2021/10/History-and-Journey-of-Truck-Lagbe-1.jpg"
+                            alt="Farmers market with fresh produce">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M3 7h18v10H3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M16 3l-1 4M8 3l1 4" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Transport Bidding System</h3>
+                        <p class="card-text">List produce, negotiate, and ship — all from one platform. Access a
+                            nationwide network of buyers, set your prices, and manage transactions with our easy-to-use
+                            tools designed specifically for agricultural producers.</p>
+                        <div class="card-actions">
+                            <button class="btn ghost" type="button">Sign up</button>
+                            <button class="btn primary js-open" type="button">Learn more</button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- Card 5 - Left aligned -->
+                <article class="service-card left" data-category="support" data-title="24/7 Support"
+                    data-desc="Phone and in-app support with local language help and emergency assistance. Our team of agricultural experts is available around the clock to help you with any questions or issues. Whether you need technical support, agricultural advice, or help with our platform, we're here for you whenever you need us."
+                    data-img="https://picsum.photos/id/1011/900/600" tabindex="0">
+                    <div class="card-media" aria-hidden="true">
+                        <img src="https://lightcastlepartners.com/wp-content/uploads/2021/12/Bangladesh-Agriculture.jpeg"
+                            alt="Support agent helping farmer">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 2a10 10 0 1 0 0 20" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                                <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Processing Unit Information</h3>
+                        <p class="card-text">Live help and guides — get answers when you need them most. Our
+                            multi-lingual support team includes agricultural experts who understand your specific
+                            challenges and can provide practical solutions tailored to your operation.</p>
+                        <div class="card-actions">
+                            <button class="btn primary js-open" type="button">Learn more</button>
+                            <button class="btn ghost" type="button">Call us</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6 - Right aligned -->
+                <article class="service-card right" data-category="market" data-title="Market Connect"
+                    data-desc="Direct marketplace for selling produce — transparent pricing and farmer-first fees. Our platform connects farmers directly with buyers, eliminating middlemen and ensuring fair prices. With real-time market data, logistics support, and secure payment processing, we make selling your produce easier and more profitable than ever before."
+                    data-img="https://picsum.photos/id/1040/900/600" tabindex="0">
+                    <div class="card-media" aria-hidden="true">
+                        <img src="https://thumbs.dreamstime.com/z/stock-market-price-quote-price-pattern-graph-some-indicato-data-live-computer-screen-display-quotes-pricing-69235265.jpg?ct=jpeg"
+                            alt="Farmers market with fresh produce">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M3 7h18v10H3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M16 3l-1 4M8 3l1 4" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Live Market Price</h3>
+                        <p class="card-text">List produce, negotiate, and ship — all from one platform. Access a
+                            nationwide network of buyers, set your prices, and manage transactions with our easy-to-use
+                            tools designed specifically for agricultural producers.</p>
+                        <div class="card-actions">
+                            <button class="btn ghost" type="button">Sign up</button>
+                            <button class="btn primary js-open" type="button">Learn more</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 7 - Left aligned -->
+                <article class="service-card left" data-category="support" data-title="24/7 Support"
+                    data-desc="Phone and in-app support with local language help and emergency assistance. Our team of agricultural experts is available around the clock to help you with any questions or issues. Whether you need technical support, agricultural advice, or help with our platform, we're here for you whenever you need us."
+                    data-img="https://picsum.photos/id/1011/900/600" tabindex="0">
+                    <div class="card-media" aria-hidden="true">
+                        <img src="data:image/jpeg;base64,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"
+                            alt="Support agent helping farmer">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 2a10 10 0 1 0 0 20" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                                <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Leaf_Disease & Yield_Prediction</h3>
+                        <p class="card-text">Live help and guides — get answers when you need them most. Our
+                            multi-lingual support team includes agricultural experts who understand your specific
+                            challenges and can provide practical solutions tailored to your operation.</p>
+                        <div class="card-actions">
+                            <button class="btn primary js-open" type="button">Learn more</button>
+                            <button class="btn ghost" type="button">Call us</button>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+        </div>
+    </main>
+
+
+
+    <!-- Modal (hidden by default) -->
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-overlay" data-close></div>
+        <div class="modal-panel" role="document">
+            <button class="modal-close" aria-label="Close modal" data-close>&times;</button>
+            <div class="modal-content">
+                <img id="modalImg" src="" alt="" />
+                <div class="modal-text">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDesc"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--------------------------- footer -------------------------------------->
+    <section>
+        <footer>
+            <div class="footer-top">
+                <div class="footer-column logo-desc">
+                    <h2><span class="leaf">🌿</span> Smart Farming</h2>
+                    <p>Organic farming is beneficial to a wide range of organisms. It restores the biodiversity of the
+                        core
+                        resources and habitat of the region. The symbiosis between flora and fauna, animals, and humans
+                        with
+                        a chemical-free environment is paradise on Earth.</p>
+                </div>
+                <div class="footer-column contact">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Anthony Benoit 490 E Main Street Norwich CT 06360</p>
+                    <p><i class="fas fa-phone"></i> +1 (2) 345 6789</p>
+                    <p><i class="fas fa-fax"></i> +1 (2) 345 6789</p>
+                    <p><i class="fas fa-envelope"></i> contact@yourdomain.com</p>
+                </div>
+                <div class="footer-column social">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column subscribe">
+                    <h3>Subscribe</h3>
+                    <p>Enter your email and we'll send you latest information and plans.</p>
+                    <div class="subscribe-form">
+                        <input type="email" placeholder="Your Email ID" id="subscribe-email">
+                        <button id="subscribe-btn"><i class="fas fa-envelope"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright © 2018. All rights reserved by, DesignThemes</p>
+                <nav>
+                    <a href="index.html">Home</a>
+                    <a href="#">Join Us</a>
+                    <a href="service.html">Services</a>
+                    <a href="about.html">About</a>
+                    <a href="#">Contact</a>
+                </nav>
+            </div>
+        </footer>
+    </section>
+
+    <script>
+        // ====== Filter Function ======
+        const filters = document.querySelectorAll(".filter");
+        const cards = document.querySelectorAll(".service-card");
+
+        filters.forEach(filterBtn => {
+            filterBtn.addEventListener("click", () => {
+                // Remove active from all
+                filters.forEach(btn => btn.classList.remove("active"));
+                filterBtn.classList.add("active");
+
+                const filterValue = filterBtn.getAttribute("data-filter");
+
+                cards.forEach(card => {
+                    if (filterValue === "all" || card.getAttribute("data-category") === filterValue) {
+                        card.style.display = "flex";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            });
+        });
+
+        // ====== Modal Function ======
+        const modal = document.getElementById("modal");
+        const modalImg = document.getElementById("modalImg");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalDesc = document.getElementById("modalDesc");
+        const modalCloseBtns = document.querySelectorAll("[data-close]");
+
+        document.querySelectorAll(".js-open").forEach(btn => {
+            btn.addEventListener("click", e => {
+                const card = e.target.closest(".service-card");
+                modalImg.src = card.getAttribute("data-img");
+                modalTitle.textContent = card.getAttribute("data-title");
+                modalDesc.textContent = card.getAttribute("data-desc");
+
+                modal.classList.add("show");
+                modal.setAttribute("aria-hidden", "false");
+            });
+        });
+
+        modalCloseBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                modal.classList.remove("show");
+                modal.setAttribute("aria-hidden", "true");
+            });
+        });
+
+        modal.addEventListener("click", e => {
+            if (e.target.classList.contains("modal-overlay")) {
+                modal.classList.remove("show");
+                modal.setAttribute("aria-hidden", "true");
+            }
+        });
+    </script>
+    <a href="#" class="btn btn-secondary py-3 fs-4 back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+
+</body>
+
+</html>

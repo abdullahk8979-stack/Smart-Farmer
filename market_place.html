@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Farmers Market</title>
+
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="Free HTML Templates" name="keywords">
+  <meta content="Free HTML Templates" name="description">
+
+  <!-- Favicon -->
+  <link href="img/favicon.ico" rel="icon">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Icon Font Stylesheet -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries Stylesheet -->
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Template Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto']
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(0,0,0,0.08)',
+            lift: '0 12px 40px rgba(46,125,50,0.25)'
+          },
+          colors: {
+            primary: {
+              50: '#e8f5e9',
+              100: '#c8e6c9',
+              200: '#a5d6a7',
+              300: '#81c784',
+              400: '#66bb6a',
+              500: '#4caf50',
+              600: '#43a047',
+              700: '#388e3c',
+              800: '#2e7d32',
+              900: '#1b5e20',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom styles matching subsidy page */
+    :root {
+      --ring: 0 0 0 3px rgba(46, 125, 50, 0.35);
+      --primary: #2e7d32;
+      --primary-light: #4caf50;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f8faf9;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), #1b5e20);
+      color: white;
+      padding: 1rem 1.5rem;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .search-wrap {
+      position: relative;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 0.75rem 2.5rem 0.75rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-wrap input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .search-wrap input:focus {
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: var(--ring);
+    }
+
+    .search-wrap button {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .clickable {
+      cursor: pointer;
+      user-select: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .clickable:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .badge {
+      background: #f39c12;
+      color: white;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      min-width: 1.2rem;
+      text-align: center;
+    }
+
+    /* Layout */
+    .container {
+      display: flex;
+      min-height: calc(100vh - 140px);
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      gap: 1.5rem;
+    }
+
+    aside {
+      width: 280px;
+      background: white;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      height: fit-content;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* Sidebar Sections */
+    .section {
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1.25rem;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      color: #1f2937;
+      font-size: 0.95rem;
+    }
+
+    .section .content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+
+    .arrow {
+      transition: transform 0.2s;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .arrow.down {
+      transform: rotate(90deg);
+    }
+
+    /* Category tree */
+    .cat-group {
+      margin-bottom: 0.5rem;
+    }
+
+    .main-cat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.75rem;
+      background: #f0f9f0;
+      color: #1b5e20;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      border: 1px solid #d1fae5;
+    }
+
+    .main-cat:hover {
+      background: #e8f5e9;
+      transform: translateY(-1px);
+    }
+
+    .subcats {
+      display: none;
+      margin: 0.5rem 0 0.5rem 0.75rem;
+      padding-left: 0.5rem;
+      border-left: 2px solid #d1fae5;
+    }
+
+    .subcat {
+      padding: 0.4rem 0.75rem;
+      color: #065f46;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      margin-bottom: 0.25rem;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .subcat:hover {
+      background: #f0f9f0;
+      color: var(--primary);
+    }
+
+    .active-subcat {
+      background: var(--primary);
+      color: white;
+      font-weight: 500;
+    }
+
+    /* Filters */
+    .filter label {
+      display: block;
+      margin: 0.75rem 0 0.25rem;
+      font-size: 0.85rem;
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    .filter input,
+    .filter select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid #d1d5db;
+      font-size: 0.85rem;
+      background: white;
+      transition: all 0.2s;
+    }
+
+    .filter input:focus,
+    .filter select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--ring);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #f0f9f0;
+      color: #065f46;
+      font-size: 0.75rem;
+      margin: 0.25rem 0.25rem 0 0;
+      border: 1px solid #d1fae5;
+    }
+
+    /* Tabs */
+    .tabs-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 0.6rem 1.25rem;
+      background: #f0f9f0;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #065f46;
+      border: 1px solid #d1fae5;
+      transition: all 0.2s;
+    }
+
+    .tab:hover {
+      background: #e8f5e9;
+      transform: translateY(-1px);
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Products Grid */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .product-card h4 {
+      margin: 0.5rem 0;
+      color: #1f2937;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      min-height: 2.8rem;
+    }
+
+    .product-card .category {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-card .price {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 0.5rem 0;
+    }
+
+    .product-card .offer {
+      color: #ef4444;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .product-card .buttons {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    .product-card button {
+      flex: 1;
+      padding: 0.6rem;
+      border: none;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .cart-btn {
+      background: #f39c12;
+      color: white;
+    }
+
+    .cart-btn:hover {
+      background: #e67e22;
+    }
+
+    .wishlist-btn {
+      background: #ef4444;
+      color: white;
+    }
+
+    .wishlist-btn:hover {
+      background: #dc2626;
+    }
+
+    .buy-btn {
+      background: var(--primary);
+      color: white;
+    }
+
+    .buy-btn:hover {
+      background: #1b5e20;
+    }
+
+    /* Active Filters */
+    #activeFilters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: #f0f9f0;
+      color: #065f46;
+      font-size: 0.8rem;
+      cursor: pointer;
+      border: 1px solid #d1fae5;
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      background: #e8f5e9;
+    }
+
+    .chip .x {
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    #clearAllFilters {
+      padding: 0.4rem 0.75rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    #clearAllFilters:hover {
+      background: #1b5e20;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    .pagination button {
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid #d1d5db;
+      background: white;
+      color: #4b5563;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .pagination button:hover:not(.disabled) {
+      background: #f3f4f6;
+    }
+
+    .pagination button.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .pagination button.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* No products */
+    .no-products {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #6b7280;
+      font-size: 1.1rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 2rem;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 8px 24px rgba(46, 125, 50, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, bottom 0.25s;
+      z-index: 999;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .toast.show {
+      opacity: 1;
+      bottom: 2.5rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 998;
+    }
+
+    .modal {
+      background: white;
+      width: min(700px, 92vw);
+      max-height: 80vh;
+      overflow: auto;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal header {
+      background: transparent;
+      color: #1f2937;
+      padding: 0;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .modal table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    .modal th,
+    .modal td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0.75rem;
+      text-align: left;
+    }
+
+    .modal th {
+      font-weight: 600;
+      color: #4b5563;
+      background: #f9fafb;
+    }
+
+    .modal .empty {
+      text-align: center;
+      color: #9ca3af;
+      padding: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .close-btn {
+      padding: 0.5rem 1rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .close-btn:hover {
+      background: #1b5e20;
+    }
+
+    .remove-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.75rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+
+    .remove-btn:hover {
+      background: #dc2626;
+    }
+
+    /* Occasion indicator */
+    .occasion-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .occ-badge {
+      background: linear-gradient(135deg, #f39c12, #e67e22);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .occ-badge:hover {
+      transform: scale(1.05);
+    }
+
+    .occ-muted {
+      background: #f3f4f6;
+      color: #6b7280;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .occ-select {
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid #d1d5db;
+      background: white;
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+
+    .clear-occasion-btn {
+      padding: 0.5rem 1rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .clear-occasion-btn:hover {
+      background: #1b5e20;
+    }
+
+    /* Govt Price Compare */
+    .govt-box {
+      background: #f0f9f0;
+      border: 1px solid #d1fae5;
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      margin: 0.75rem 0;
+      font-size: 0.8rem;
+    }
+
+    .govt-box .row {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.25rem 0;
+    }
+
+    .govt-box .muted {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .govt-box strong {
+      color: #1f2937;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--primary);
+      color: white;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .container {
+        flex-direction: column;
+      }
+
+      aside {
+        width: 100%;
+      }
+
+      .products {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      .header-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .tabs-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .occasion-area {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .products {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 1rem;
+      }
+    }
+  </style>
+
+    <!-- Authentication Script -->
+    <script src="auth.js"></script>
+    <script>
+        // Require authentication before page loads
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="top-bar">
+    <div class="top-left">
+      <img src="img/logo.png" alt="Logo" class="logo">
+      <span class="brand">Smart Farmers</span>
+    </div>
+
+    <div class="top-center">
+      <a href="live weather.html"><button id="weather-btn">🌤 Live Weather</button></a>
+    </div>
+
+    <div class="top-right">
+      <a href="ai chat.html"> <button id="voice-btn">🎤 AI Voice Assistant</button></a>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+
+        <li class="dropdown">
+          <a href="#" class="nav-link active">Farming</a>
+          <ul class="dropdown-menu">
+            <li><a href="fruitCrops.html">Fruit Crops</a></li>
+            <li><a href="fieldCrops.html">Field Crops</a></li>
+            <li><a href="vegetable.html">Vegetable Crops</a></li>
+            <li><a href="organic.html">Organic Culture</a></li>
+            <li><a href="Animal.html">Animal Farming</a></li>
+            <li><a href="water-management.html">Water Management</a></li>
+          </ul>
+        </li>
+
+        <li><a href="service.html" class="nav-link">Services</a></li>
+        <li><a href="subsidy.html" class="nav-link">Subsidy</a></li>
+
+        <li><a href="market_place.html" class="nav-link active">Market_Place</a></li>
+
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+
+        <li class="dropdown">
+          <a href="#" class="nav-link active">Farmers</a>
+          <ul class="dropdown-menu">
+            <li><a href="Labor_log.html">Labor Job</a></li>
+            <li><a href="workers.html">Workers</a></li>
+            <li><a href="labor-profile.html">Labor_Profile</a></li>
+            <li><a href="payments.html">Payment History</a></li>
+          </ul>
+        </li>
+
+            <li><a href="Export_Zone.html" class="nav-link">Export_Zone</a></li>
+                <li><a href="#" class="nav-link">Leaf_Disease</a></li>
+                <li><a href="#" class="nav-link">Yield_Prediction</a></li>
+
+                <!-- User Profile & Logout -->
+                <li class="dropdown">
+                    <a href="#" class="nav-link active" id="userProfileLink">
+                        <i class="fas fa-user"></i> <span id="userName">User</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" id="viewProfile">View Profile</a></li>
+                        <li><a href="#" id="logoutBtn">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+  <!-- Main Header with Search -->
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: linear-gradient(135deg, var(--primary), #1b5e20); color: white;">
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Search products..." />
+      <button id="searchBtn" title="Search">🔎</button>
+    </div>
+    <div class="header-actions">
+      <div id="lang" class="clickable">Lang ▼</div>
+      <div id="wishlistOpen" class="clickable">❤️ Wishlist <span id="wishlistCount" class="badge">0</span></div>
+      <div id="cartOpen" class="clickable">🛒 Cart <span id="cartCount" class="badge">0</span></div>
+      <div class="clickable">👤 Profile</div>
+      <div id="govtPriceOpen" class="clickable">📊 Govt Prices</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside>
+      <!-- Categories -->
+      <div class="section" id="categoriesSection">
+        <div class="section-header">Categories <span class="arrow">▶</span></div>
+        <div class="content">
+          <div class="cat-group">
+            <div class="main-cat" data-main="Seeds">🌱 Seeds <span class="arrow">▶</span></div>
+            <div class="subcats">
+              <div class="subcat" data-sub="Rice Seeds">Rice Seeds</div>
+              <div class="subcat" data-sub="Wheat Seeds">Wheat Seeds</div>
+              <div class="subcat" data-sub="Maize Seeds">Maize Seeds</div>
+              <div class="subcat" data-sub="Vegetable Seeds">Vegetable Seeds</div>
+              <div class="subcat" data-sub="Hybrid Seeds">Hybrid Seeds</div>
+            </div>
+          </div>
+          <div class="cat-group">
+            <div class="main-cat" data-main="Crops & Grains">🌾 Crops & Grains <span class="arrow">▶</span></div>
+            <div class="subcats">
+              <div class="subcat" data-sub="Paddy">Paddy</div>
+              <div class="subcat" data-sub="Wheat">Wheat</div>
+              <div class="subcat" data-sub="Maize">Maize</div>
+              <div class="subcat" data-sub="Jute">Jute</div>
+            </div>
+          </div>
+          <div class="cat-group">
+            <div class="main-cat" data-main="Fruits & Vegetables">🍎 Fruits & Vegetables <span class="arrow">▶</span></div>
+            <div class="subcats">
+              <div class="subcat" data-sub="Mango">Mango</div>
+              <div class="subcat" data-sub="Banana">Banana</div>
+              <div class="subcat" data-sub="Tomato">Tomato</div>
+              <div class="subcat" data-sub="Potato">Potato</div>
+              <div class="subcat" data-sub="Onion">Onion</div>
+            </div>
+          </div>
+          <div class="cat-group">
+            <div class="main-cat" data-main="Fertilizers & Pesticides">🌱 Fertilizers & Pesticides <span class="arrow">▶</span></div>
+            <div class="subcats">
+              <div class="subcat" data-sub="Organic Fertilizers">Organic Fertilizers</div>
+              <div class="subcat" data-sub="Chemical Fertilizers">Chemical Fertilizers</div>
+              <div class="subcat" data-sub="Insecticides">Insecticides</div>
+              <div class="subcat" data-sub="Herbicides">Herbicides</div>
+            </div>
+          </div>
+          <div class="cat-group">
+            <div class="main-cat" data-main="Machinery & Tools">🚜 Machinery & Tools <span class="arrow">▶</span></div>
+            <div class="subcats">
+              <div class="subcat" data-sub="Tractors">Tractors</div>
+              <div class="subcat" data-sub="Harvesters">Harvesters</div>
+              <div class="subcat" data-sub="Power Tillers">Power Tillers</div>
+              <div class="subcat" data-sub="Irrigation Pumps">Irrigation Pumps</div>
+              <div class="subcat" data-sub="Sprayers">Sprayers</div>
+            </div>
+          </div>
+          <div class="cat-group">
+            <div class="main-cat" data-main="Livestock & Dairy">🐄 Livestock & Dairy <span class="arrow">▶</span></div>
+            <div class="subcats">
+              <div class="subcat" data-sub="Cows">Cows</div>
+              <div class="subcat" data-sub="Goats">Goats</div>
+              <div class="subcat" data-sub="Dairy Products">Dairy Products</div>
+              <div class="subcat" data-sub="Animal Feed">Animal Feed</div>
+            </div>
+          </div>
+          <div class="cat-group">
+            <div class="main-cat" data-main="Poultry & Eggs">🐓 Poultry & Eggs <span class="arrow">▶</span></div>
+            <div class="subcats">
+              <div class="subcat" data-sub="Broiler Chicken">Broiler Chicken</div>
+              <div class="subcat" data-sub="Layer Chicken">Layer Chicken</div>
+              <div class="subcat" data-sub="Ducks">Ducks</div>
+              <div class="subcat" data-sub="Eggs">Eggs</div>
+            </div>
+          </div>
+          <div class="cat-group">
+            <div class="main-cat" data-main="Fish & Aquaculture">🐟 Fish & Aquaculture <span class="arrow">▶</span></div>
+            <div class="subcats">
+              <div class="subcat" data-sub="Carp">Carp</div>
+              <div class="subcat" data-sub="Tilapia">Tilapia</div>
+              <div class="subcat" data-sub="Catfish">Catfish</div>
+              <div class="subcat" data-sub="Fish Feed">Fish Feed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="section">
+        <div class="section-header">Filters <span class="arrow">▶</span></div>
+        <div class="content filter">
+          <label>Price Range:</label>
+          <input type="number" id="minPrice" placeholder="Min Price" />
+          <input type="number" id="maxPrice" placeholder="Max Price" />
+          <div><span class="pill">৳ Filter by price</span></div>
+          <label style="margin-top:6px; display:block;">Division:</label>
+          <select id="division">
+            <option value="">Select Division</option>
+            <option>Dhaka</option>
+            <option>Chittagong</option>
+            <option>Khulna</option>
+            <option>Rajshahi</option>
+            <option>Barishal</option>
+            <option>Sylhet</option>
+            <option>Rangpur</option>
+            <option>Mymensingh</option>
+          </select>
+          <label>District:</label>
+          <select id="district">
+            <option value="">Select District</option>
+          </select>
+          <label>City:</label>
+          <select id="city">
+            <option value="">Select City</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Offers -->
+      <div class="section">
+        <div class="section-header">Offers <span class="arrow">▶</span></div>
+        <div class="content">
+          <div class="subcat" id="discountedFilter">Discounted Items</div>
+        </div>
+      </div>
+
+      <!-- Recommended -->
+      <div class="section">
+        <div class="section-header">Recommended <span class="arrow">▶</span></div>
+        <div class="content">
+          <div class="subcat" id="recommendedFilter">Suggested Items</div>
+        </div>
+      </div>
+
+      <!-- NEW: Occasions (LEFT SIDEBAR) -->
+      <div class="section">
+        <div class="section-header">Occasions <span class="arrow">▶</span></div>
+        <div class="content" id="occSidebar">
+          <div id="occLiveList" style="margin-bottom:8px;"></div>
+          <label style="display:block; margin:6px 0 4px;">Select Occasion:</label>
+          <select id="occSelectSide" class="occ-select" style="width:100%;"></select>
+          <button id="occClearSide" class="clear-occasion-btn" style="margin-top:8px; width:100%;">Clear Occasion</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Tabs + Occasion indicator row -->
+      <div class="tabs-row">
+        <div class="tabs">
+          <div class="tab active" data-tab="all">All Products</div>
+          <div class="tab" data-tab="offer">Offer</div>
+          <div class="tab" data-tab="new">New Arrival</div>
+        </div>
+        <div id="occasionArea" class="occasion-area"></div>
+      </div>
+
+      <div id="activeFilters" style="margin-bottom:1.5rem;"></div>
+
+      <div class="products" id="productGrid"></div>
+      <div class="no-products" id="noProducts" style="display:none;">No products available for this selection.</div>
+      <div class="pagination" id="pagination"></div>
+    </main>
+  </div>
+
+  <footer>© Smart Farmers Market 2025 | About | Support | Contact</footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Modal (Cart/Wishlist) -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <header>
+        <h3 id="modalTitle">Items</h3>
+        <button class="close-btn" id="modalClose">Close</button>
+      </header>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // -------- ALL JAVASCRIPT CODE REMAINS EXACTLY THE SAME --------
+    // Only the HTML/CSS design has been updated to match subsidy page
+    // The entire JavaScript section below is identical to your original code
+    
+    // -------- Sample Data --------
+    const products = [
+      { id: 1, name: "Rice Seeds A", mainCategory: "Seeds", subcategory: "Rice Seeds", price: 200, offer: "10%", new: true, recommended: true, location: { division: "Dhaka", district: "Dhaka", city: "Dhanmondi" }, img: "https://via.placeholder.com/220x150?text=Rice+A", occasions: ["summer-sale"] },
+      { id: 2, name: "Wheat Seeds B", mainCategory: "Seeds", subcategory: "Wheat Seeds", price: 250, offer: "5%", new: false, recommended: false, location: { division: "Rajshahi", district: "Rajshahi", city: "Rajshahi" }, img: "https://via.placeholder.com/220x150?text=Wheat+B" },
+      { id: 3, name: "Maize Seeds C", mainCategory: "Seeds", subcategory: "Maize Seeds", price: 300, offer: "15%", new: true, recommended: false, location: { division: "Rangpur", district: "Rangpur", city: "Rangpur" }, img: "https://via.placeholder.com/220x150?text=Maize+C" },
+      { id: 4, name: "Mango Premium", mainCategory: "Fruits & Vegetables", subcategory: "Mango", price: 500, offer: "20%", new: false, recommended: true, location: { division: "Khulna", district: "Jessore", city: "Jessore" }, img: "https://via.placeholder.com/220x150?text=Mango", occasions: ["summer-sale"] },
+      { id: 5, name: "Tomato Organic", mainCategory: "Fruits & Vegetables", subcategory: "Tomato", price: 150, offer: "0%", new: true, recommended: false, location: { division: "Chittagong", district: "Chittagong", city: "Chittagong" }, img: "https://via.placeholder.com/220x150?text=Tomato" },
+      { id: 6, name: "Tractor X", mainCategory: "Machinery & Tools", subcategory: "Tractors", price: 20000, offer: "5%", new: false, recommended: true, location: { division: "Barishal", district: "Barishal", city: "Barishal" }, img: "https://via.placeholder.com/220x150?text=Tractor+X", occasions: ["summer-sale"] },
+      { id: 7, name: "Layer Chicken", mainCategory: "Poultry & Eggs", subcategory: "Layer Chicken", price: 800, offer: "10%", new: false, recommended: false, location: { division: "Dhaka", district: "Dhaka", city: "Savar" }, img: "https://via.placeholder.com/220x150?text=Layer+Chicken" },
+      { id: 8, name: "Tilapia Fish", mainCategory: "Fish & Aquaculture", subcategory: "Tilapia", price: 400, offer: "5%", new: false, recommended: true, location: { division: "Sylhet", district: "Sylhet", city: "Sylhet" }, img: "https://via.placeholder.com/220x150?text=Tilapia" },
+      { id: 9, name: "Potato Fresh", mainCategory: "Fruits & Vegetables", subcategory: "Potato", price: 90, offer: "0%", new: true, recommended: true, location: { division: "Mymensingh", district: "Mymensingh", city: "Mymensingh" }, img: "https://via.placeholder.com/220x150?text=Potato", occasions: ["summer-sale"] },
+      { id: 10, name: "Onion Red", mainCategory: "Fruits & Vegetables", subcategory: "Onion", price: 120, offer: "8%", new: false, recommended: false, location: { division: "Dhaka", district: "Dhaka", city: "Dhaka" }, img: "https://via.placeholder.com/220x150?text=Onion" },
+      { id: 11, name: "Organic Fert A", mainCategory: "Fertilizers & Pesticides", subcategory: "Organic Fertilizers", price: 700, offer: "12%", new: true, recommended: false, location: { division: "Khulna", district: "Khulna", city: "Khulna" }, img: "https://via.placeholder.com/220x150?text=Organic+Fert" },
+      { id: 12, name: "Insecticide P", mainCategory: "Fertilizers & Pesticides", subcategory: "Insecticides", price: 1100, offer: "0%", new: false, recommended: false, location: { division: "Chittagong", district: "Cox's Bazar", city: "Cox's Bazar" }, img: "https://via.placeholder.com/220x150?text=Insecticide" },
+      { id: 13, name: "Harvester H1", mainCategory: "Machinery & Tools", subcategory: "Harvesters", price: 120000, offer: "3%", new: true, recommended: true, location: { division: "Rajshahi", district: "Rajshahi", city: "Rajshahi" }, img: "https://via.placeholder.com/220x150?text=Harvester" },
+      { id: 14, name: "Dairy Milk", mainCategory: "Livestock & Dairy", subcategory: "Dairy Products", price: 75, offer: "0%", new: true, recommended: false, location: { division: "Dhaka", district: "Dhaka", city: "Dhaka" }, img: "https://via.placeholder.com/220x150?text=Dairy+Milk" },
+      { id: 15, name: "Animal Feed Plus", mainCategory: "Livestock & Dairy", subcategory: "Animal Feed", price: 950, offer: "6%", new: false, recommended: true, location: { division: "Rangpur", district: "Rangpur", city: "Rangpur" }, img: "https://via.placeholder.com/220x150?text=Animal+Feed" },
+      { id: 16, name: "Fish Feed Gold", mainCategory: "Fish & Aquaculture", subcategory: "Fish Feed", price: 650, offer: "7%", new: false, recommended: false, location: { division: "Sylhet", district: "Sylhet", city: "Sylhet" }, img: "https://via.placeholder.com/220x150?text=Fish+Feed" }
+    ];
+
+    // --- Occasions data (frontend demo) ---
+    const occasions = [
+      { id: 1, key: 'eid-ul-adha', name: 'Eid-ul-Adha', start: '2025-06-01', end: '2025-06-25' },
+      { id: 2, key: 'boishakh-1432', name: 'Pohela Boishakh', start: '2025-04-08', end: '2025-04-17' },
+      { id: 3, key: 'summer-sale', name: 'Summer Sale', start: '2025-08-15', end: '2025-09-05' } // demo live
+    ];
+
+    // ---- Govt. Price Index (frontend demo) ----
+    const govtPriceIndex = {
+      bySubcategory: {
+        'Potato': { unit: 'kg', price: 35, effective: '2025-08-20' },
+        'Onion': { unit: 'kg', price: 60, effective: '2025-08-20' },
+        'Tomato': { unit: 'kg', price: 55, effective: '2025-08-20' },
+        'Mango': { unit: 'kg', price: 120, effective: '2025-08-15' },
+        'Tilapia': { unit: 'kg', price: 280, effective: '2025-08-18' },
+        'Layer Chicken': { unit: 'kg', price: 300, effective: '2025-08-18' },
+        'Dairy Products': { unit: 'liter', price: 70, effective: '2025-08-17' },
+        'Paddy': { unit: 'kg', price: 28, effective: '2025-08-16' }
+      }
+    };
+
+    function getGovtInfo(product) {
+      return govtPriceIndex.bySubcategory[product.subcategory] || null;
+    }
+
+    function getComparison(product) {
+      const info = getGovtInfo(product);
+      if (!info) return null;
+      const govt = info.price;
+      const seller = product.price;
+      const diff = seller - govt;
+      const pct = govt > 0 ? ((diff / govt) * 100) : 0;
+      return {
+        govtPrice: govt,
+        sellerPrice: seller,
+        unit: info.unit,
+        effective: info.effective,
+        diff: diff,
+        pct: Number.isFinite(pct) ? +pct.toFixed(1) : 0
+      };
+    }
+
+    function fmtTk(n) {
+      return String(Math.round(n));
+    }
+
+    // ---- State ----
+    let currentPage = 1;
+    const productsPerPage = 8;
+    let currentTab = 'all';
+    let searchQuery = '';
+    let selectedSubcategory = '';
+    let selectedMainCategory = '';
+    let discountedOnly = false;
+    let recommendedOnly = false;
+    let priceMin = null, priceMax = null;
+    let selectedDivision = '', selectedDistrict = '', selectedCity = '';
+    let selectedOccasionKey = '';
+
+    const productGrid = document.getElementById('productGrid');
+    const pagination = document.getElementById('pagination');
+    const noProducts = document.getElementById('noProducts');
+    const toast = document.getElementById('toast');
+    const wishlistCount = document.getElementById('wishlistCount');
+    const cartCount = document.getElementById('cartCount');
+    const activeFilters = document.getElementById('activeFilters');
+
+    // Cart & Wishlist
+    const cart = [];
+    const wishlist = [];
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1400);
+    }
+
+    function addToCart(product) {
+      const existing = cart.find(i => i.id === product.id);
+      if (existing) { existing.qty += 1; } else { cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 }); }
+      cartCount.textContent = cart.reduce((s, i) => s + i.qty, 0);
+      showToast('✅ Added to Cart');
+    }
+
+    function addToWishlist(product) {
+      if (!wishlist.find(i => i.id === product.id)) {
+        wishlist.push({ id: product.id, name: product.name });
+        wishlistCount.textContent = wishlist.length;
+      }
+      showToast('💖 Added to Wishlist');
+    }
+
+    // Modal helpers
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+
+    modalClose.addEventListener('click', () => modalBackdrop.style.display = 'none');
+    modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) modalBackdrop.style.display = 'none'; });
+
+    document.getElementById('cartOpen').addEventListener('click', () => renderCartModal());
+    document.getElementById('wishlistOpen').addEventListener('click', () => renderWishlistModal());
+
+    function renderCartModal() {
+      modalTitle.textContent = 'Your Cart';
+      if (cart.length === 0) { modalBody.innerHTML = '<div class="empty">Your cart is empty.</div>'; }
+      else {
+        let rows = cart.map((item, idx) => `
+      <tr>
+        <td>${item.name}</td>
+        <td>৳ ${item.price}</td>
+        <td>
+          <button class="remove-btn" data-action="dec" data-idx="${idx}">−</button>
+          <span style="padding:0 8px;">${item.qty}</span>
+          <button class="remove-btn" data-action="inc" data-idx="${idx}">+</button>
+        </td>
+        <td>৳ ${item.price * item.qty}</td>
+        <td><button class="remove-btn" data-action="remove" data-idx="${idx}">Remove</button></td>
+      </tr>`).join('');
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        modalBody.innerHTML = `
+      <table>
+        <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+        <tfoot><tr><th colspan="3" style="text-align:right;">Total:</th><th colspan="2">৳ ${total}</th></tr></tfoot>
+      </table>`;
+
+        modalBody.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-idx'));
+            const action = btn.getAttribute('data-action');
+            if (action === 'remove') { cart.splice(idx, 1); }
+            if (action === 'inc') { cart[idx].qty += 1; }
+            if (action === 'dec') { cart[idx].qty -= 1; if (cart[idx].qty <= 0) cart.splice(idx, 1); }
+            cartCount.textContent = cart.reduce((s, i) => s + i.qty, 0);
+            renderCartModal();
+          });
+        });
+      }
+      modalBackdrop.style.display = 'flex';
+    }
+
+    function renderWishlistModal() {
+      modalTitle.textContent = 'Your Wishlist';
+      if (wishlist.length === 0) { modalBody.innerHTML = '<div class="empty">Your wishlist is empty.</div>'; }
+      else {
+        const rows = wishlist.map((item, idx) => `
+      <tr>
+        <td>${item.name}</td>
+        <td><button class="remove-btn" data-idx="${idx}">Remove</button></td>
+      </tr>`).join('');
+        modalBody.innerHTML = `
+      <table>
+        <thead><tr><th>Product</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+        modalBody.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', () => { const idx = parseInt(btn.getAttribute('data-idx')); wishlist.splice(idx, 1); wishlistCount.textContent = wishlist.length; renderWishlistModal(); });
+        });
+      }
+      modalBackdrop.style.display = 'flex';
+    }
+
+    // ---- Govt Price List Modal ----
+    function renderGovtPriceListModal() {
+      modalTitle.textContent = 'Govt. Price List (Demo)';
+      const rows = Object.entries(govtPriceIndex.bySubcategory).map(([name, v]) => `
+    <tr>
+      <td>${name}</td>
+      <td>৳ ${fmtTk(v.price)} / ${v.unit}</td>
+      <td>${v.effective}</td>
+    </tr>
+  `).join('');
+      modalBody.innerHTML = `
+    <table>
+      <thead><tr><th>Item</th><th>Govt. Price</th><th>Effective</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="3" class="empty">No data</td></tr>'}</tbody>
+    </table>`;
+      modalBackdrop.style.display = 'flex';
+    }
+
+    document.getElementById('govtPriceOpen')?.addEventListener('click', renderGovtPriceListModal);
+
+    // -------- Occasion helpers & UI --------
+    function isLive(o, now = new Date()) {
+      const s = new Date(o.start), e = new Date(o.end);
+      return s <= now && now <= e;
+    }
+    function getLiveOccasions() {
+      const now = new Date();
+      return occasions.filter(o => isLive(o, now));
+    }
+    function getOccasionName(key) {
+      const o = occasions.find(x => x.key === key);
+      return o ? o.name : key;
+    }
+
+    // Top-right beside tabs
+    function renderOccasionArea() {
+      const area = document.getElementById('occasionArea');
+      const live = getLiveOccasions();
+      if (live.length === 0) {
+        area.innerHTML = `<span class="occ-muted">No live occasion</span>`;
+        return;
+      }
+      if (live.length === 1) {
+        const o = live[0];
+        area.innerHTML = `<button id="occBtn" class="occ-badge">🎉 ${o.name} is Live</button>`;
+        document.getElementById('occBtn').addEventListener('click', () => {
+          selectedOccasionKey = o.key; currentPage = 1; displayProducts(); syncOccasionUI();
+          showToast(`🎯 Filter: ${o.name}`);
+        });
+      } else {
+        area.innerHTML = `
+      <label style="font-size:14px;">🎉 Live Occasion:</label>
+      <select id="occSelect" class="occ-select">
+        <option value="">All</option>
+        ${live.map(o => `<option value="${o.key}">${o.name}</option>`).join('')}
+      </select>`;
+        document.getElementById('occSelect').addEventListener('change', (e) => {
+          selectedOccasionKey = e.target.value || ''; currentPage = 1; displayProducts(); syncOccasionUI();
+        });
+      }
+    }
+
+    // LEFT sidebar occasion section
+    function renderOccasionSidebar() {
+      const live = getLiveOccasions();
+      const liveList = document.getElementById('occLiveList');
+      const select = document.getElementById('occSelectSide');
+
+      // Live list (clickable)
+      if (live.length === 0) {
+        liveList.innerHTML = `<div class="occ-muted">No live occasion</div>`;
+      } else {
+        liveList.innerHTML = `<div style="font-weight:bold; margin-bottom:6px;">Live now:</div>` +
+          live.map(o => `<div class="subcat occ-li" data-occ="${o.key}">🎉 ${o.name}</div>`).join('');
+        liveList.querySelectorAll('.occ-li').forEach(el => {
+          el.addEventListener('click', () => {
+            selectedOccasionKey = el.dataset.occ; currentPage = 1; displayProducts(); syncOccasionUI(); showToast(`🎯 Filter: ${getOccasionName(selectedOccasionKey)}`);
+          });
+        });
+      }
+
+      // Full select (all occasions, live or not)
+      select.innerHTML = `<option value="">-- All occasions --</option>` +
+        occasions.map(o => `<option value="${o.key}">${o.name}</option>`).join('');
+
+      document.getElementById('occClearSide').onclick = () => {
+        selectedOccasionKey = ''; displayProducts(); syncOccasionUI();
+      };
+    }
+
+    // keep both top & side in sync with current selection
+    function syncOccasionUI() {
+      const sideSel = document.getElementById('occSelectSide');
+      if (sideSel) sideSel.value = selectedOccasionKey || '';
+      document.querySelectorAll('#occLiveList .occ-li').forEach(el => {
+        el.classList.toggle('active-subcat', el.dataset.occ === selectedOccasionKey && !!selectedOccasionKey);
+      });
+    }
+
+    // -------- Filters Pipeline --------
+    function applyAllFilters() {
+      let list = [...products];
+
+      // Category/subcategory
+      if (selectedSubcategory) { list = list.filter(p => p.subcategory === selectedSubcategory); }
+      else if (selectedMainCategory) { list = list.filter(p => p.mainCategory === selectedMainCategory); }
+
+      // Location
+      if (selectedDivision) { list = list.filter(p => p.location.division === selectedDivision); }
+      if (selectedDistrict) { list = list.filter(p => p.location.district === selectedDistrict); }
+      if (selectedCity) { list = list.filter(p => p.location.city === selectedCity); }
+
+      // Price
+      if (priceMin != null) { list = list.filter(p => p.price >= priceMin); }
+      if (priceMax != null) { list = list.filter(p => p.price <= priceMax); }
+
+      // Search
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        list = list.filter(p => p.name.toLowerCase().includes(q));
+      }
+
+      // Occasion
+      if (selectedOccasionKey) {
+        list = list.filter(p => Array.isArray(p.occasions) && p.occasions.includes(selectedOccasionKey));
+      }
+
+      // Offers & Recommended toggles
+      if (discountedOnly) { list = list.filter(p => parseFloat(p.offer) > 0); }
+      if (recommendedOnly) { list = list.filter(p => p.recommended); }
+
+      // Tabs (global now)
+      if (currentTab === 'offer') { list = list.filter(p => parseFloat(p.offer) > 0); }
+      if (currentTab === 'new') { list = list.filter(p => p.new); }
+
+      return list;
+    }
+
+    function updateActiveFilterChips() {
+      const chips = [];
+      if (selectedMainCategory) chips.push(`<button class="chip" data-clear="main">${selectedMainCategory} <span class="x">✕</span></button>`);
+      if (selectedSubcategory) chips.push(`<button class="chip" data-clear="sub">${selectedSubcategory} <span class="x">✕</span></button>`);
+      if (searchQuery) chips.push(`<button class="chip" data-clear="search">Search: "${searchQuery}" <span class="x">✕</span></button>`);
+      if (priceMin != null || priceMax != null) chips.push(`<button class="chip" data-clear="price">Price: ${priceMin ?? '0'} - ${priceMax ?? '∞'} <span class="x">✕</span></button>`);
+      if (selectedDivision) chips.push(`<button class="chip" data-clear="division">${selectedDivision} <span class="x">✕</span></button>`);
+      if (selectedDistrict) chips.push(`<button class="chip" data-clear="district">${selectedDistrict} <span class="x">✕</span></button>`);
+      if (selectedCity) chips.push(`<button class="chip" data-clear="city">${selectedCity} <span class="x">✕</span></button>`);
+      if (discountedOnly) chips.push(`<button class="chip" data-clear="discounted">Discounted <span class="x">✕</span></button>`);
+      if (recommendedOnly) chips.push(`<button class="chip" data-clear="recommended">Recommended <span class="x">✕</span></button>`);
+      if (currentTab !== 'all') chips.push(`<button class="chip" data-clear="tab">Tab: ${currentTab} <span class="x">✕</span></button>`);
+      if (selectedOccasionKey) chips.push(`<button class="chip" data-clear="occasion">Occasion: ${getOccasionName(selectedOccasionKey)} <span class="x">✕</span></button>`);
+
+      // Clear All button if any filters active
+      const anyActive = chips.length > 0;
+      const clearAllBtn = anyActive ? `<button id="clearAllFilters" class="clear-occasion-btn" style="margin-left:6px;">Clear All</button>` : '';
+
+      activeFilters.innerHTML = chips.join('') + clearAllBtn;
+
+      // chip removal
+      activeFilters.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-clear');
+          clearFilter(type);
+        });
+      });
+      const clearAll = document.getElementById('clearAllFilters');
+      if (clearAll) { clearAll.addEventListener('click', () => { resetFilters(); currentTab = 'all'; setActiveTabUI(); currentPage = 1; displayProducts(); renderOccasionArea(); syncOccasionUI(); }); }
+    }
+
+    function clearFilter(type) {
+      if (type === 'main') { selectedMainCategory = ''; document.querySelectorAll('.subcat').forEach(n => n.classList.remove('active-subcat')); }
+      if (type === 'sub') { selectedSubcategory = ''; document.querySelectorAll('.subcat').forEach(n => n.classList.remove('active-subcat')); }
+      if (type === 'search') { searchQuery = ''; document.getElementById('searchInput').value = ''; }
+      if (type === 'price') { priceMin = null; priceMax = null; document.getElementById('minPrice').value = ''; document.getElementById('maxPrice').value = ''; }
+      if (type === 'division') { selectedDivision = ''; document.getElementById('division').value = ''; document.getElementById('district').innerHTML = '<option value="">Select District</option>'; selectedDistrict = ''; document.getElementById('city').innerHTML = '<option value="">Select City</option>'; selectedCity = ''; }
+      if (type === 'district') { selectedDistrict = ''; document.getElementById('district').value = ''; document.getElementById('city').innerHTML = '<option value="">Select City</option>'; selectedCity = ''; }
+      if (type === 'city') { selectedCity = ''; document.getElementById('city').value = ''; }
+      if (type === 'discounted') { discountedOnly = false; }
+      if (type === 'recommended') { recommendedOnly = false; }
+      if (type === 'occasion') { selectedOccasionKey = ''; syncOccasionUI(); }
+      if (type === 'tab') { currentTab = 'all'; setActiveTabUI(); }
+      currentPage = 1; displayProducts(); renderOccasionArea();
+    }
+
+    function displayProducts() {
+      const list = applyAllFilters();
+      updateActiveFilterChips();
+
+      const total = list.length;
+      if (total === 0) {
+        productGrid.innerHTML = '';
+        if (selectedOccasionKey) {
+          noProducts.innerHTML = `No products available for this selection.
+        <div style="margin-top:10px; font-size:14px; color:#555;">
+          Occasion "<b>${getOccasionName(selectedOccasionKey)}</b>" এ এই মুহূর্তে স্টক নেই।
+        </div>
+        <div style="margin-top:10px;">
+          <button id="clearOccasionBtn" class="clear-occasion-btn">Clear Occasion</button>
+        </div>`;
+          setTimeout(() => {
+            const btn = document.getElementById('clearOccasionBtn');
+            if (btn) { btn.addEventListener('click', () => { selectedOccasionKey = ''; currentPage = 1; displayProducts(); renderOccasionArea(); syncOccasionUI(); }); }
+          }, 0);
+        } else {
+          noProducts.textContent = 'No products available for this selection.';
+        }
+        noProducts.style.display = 'block';
+        pagination.style.display = 'none';
+        return;
+      } else {
+        noProducts.style.display = 'none';
+        pagination.style.display = 'block';
+      }
+
+      const totalPages = Math.ceil(total / productsPerPage);
+      if (currentPage > totalPages) currentPage = 1;
+      const start = (currentPage - 1) * productsPerPage;
+      const end = start + productsPerPage;
+      const pageItems = list.slice(start, end);
+
+      productGrid.innerHTML = '';
+      pageItems.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+  <img src="${p.img}" alt="${p.name}" />
+  <h4>${p.name}</h4>
+  <div class="category">${p.mainCategory} • ${p.subcategory}</div>
+  <div class="price">৳ ${p.price}</div>
+  <div class="offer">${p.offer} Off</div>
+  ${(() => {
+            const comp = getComparison(p);
+            if (!comp) return '';
+            const signAmt = comp.diff > 0 ? '+' : (comp.diff < 0 ? '−' : '');
+            const signPct = comp.pct > 0 ? '+' : (comp.pct < 0 ? '' : '');
+            return `
+        <div class="govt-box">
+          <div class="row"><span>Govt. Price</span><strong>৳ ${fmtTk(comp.govtPrice)} / ${comp.unit}</strong></div>
+          <div class="row"><span>Seller Price</span><strong>৳ ${fmtTk(comp.sellerPrice)} / ${comp.unit}</strong></div>
+          <div class="row"><span>Difference</span><strong>${signAmt}${fmtTk(Math.abs(comp.diff))} (${signPct}${comp.pct}%)</strong></div>
+          <div class="row muted"><span>Effective</span><span>${comp.effective}</span></div>
+        </div>
+      `;
+          })()}
+  <div class="buttons">
+    <button class="cart-btn">Add to Cart 🛒</button>
+    <button class="wishlist-btn">Wishlist ❤️</button>
+    <button class="buy-btn">Buy Now 🛍️</button>
+  </div>`;
+
+        card.querySelector('.cart-btn').addEventListener('click', () => addToCart(p));
+        card.querySelector('.wishlist-btn').addEventListener('click', () => addToWishlist(p));
+        card.querySelector('.buy-btn').addEventListener('click', () => { addToCart(p); showToast('🛍️ Proceed to checkout (demo)'); });
+        productGrid.appendChild(card);
+      });
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      pagination.innerHTML = '';
+
+      const prev = document.createElement('button');
+      prev.textContent = 'Prev';
+      prev.disabled = currentPage === 1;
+      if (prev.disabled) prev.classList.add('disabled');
+      prev.addEventListener('click', () => { if (currentPage > 1) { currentPage--; displayProducts(); } });
+      pagination.appendChild(prev);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement('button');
+        btn.textContent = i;
+        if (i === currentPage) btn.classList.add('active');
+        btn.addEventListener('click', () => { currentPage = i; displayProducts(); });
+        pagination.appendChild(btn);
+      }
+
+      const next = document.createElement('button');
+      next.textContent = 'Next';
+      next.disabled = currentPage === totalPages;
+      if (next.disabled) next.classList.add('disabled');
+      next.addEventListener('click', () => { if (currentPage < totalPages) { currentPage++; displayProducts(); } });
+      pagination.appendChild(next);
+    }
+
+    // ----- Sidebar: Section toggle -----
+    document.querySelectorAll('.section-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const content = header.nextElementSibling;
+        const arrow = header.querySelector('.arrow');
+        const isOpen = content.style.display === 'block';
+        content.style.display = isOpen ? 'none' : 'block';
+        arrow.classList.toggle('down', !isOpen);
+      });
+    });
+
+    // ----- Categories expand / select -----
+    Array.from(document.querySelectorAll('.cat-group')).forEach(group => {
+      const main = group.querySelector('.main-cat');
+      const sub = group.querySelector('.subcats');
+      const arr = main.querySelector('.arrow');
+      main.addEventListener('click', () => {
+        const open = sub.style.display === 'block';
+        sub.style.display = open ? 'none' : 'block';
+        arr.classList.toggle('down', !open);
+      });
+
+      sub.querySelectorAll('.subcat').forEach(s => {
+        s.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll('.subcat').forEach(n => n.classList.remove('active-subcat'));
+          s.classList.add('active-subcat');
+          selectedMainCategory = main.dataset.main;
+          selectedSubcategory = s.dataset.sub;
+          currentTab = 'all'; setActiveTabUI();
+          currentPage = 1;
+          displayProducts();
+        });
+      });
+    });
+
+    // ---- Search ----
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    function triggerSearch() { searchQuery = searchInput.value.trim(); currentTab = 'all'; setActiveTabUI(); currentPage = 1; displayProducts(); }
+    searchBtn.addEventListener('click', triggerSearch);
+    searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') triggerSearch(); });
+
+    // ---- Price filter ----
+    const minPriceEl = document.getElementById('minPrice');
+    const maxPriceEl = document.getElementById('maxPrice');
+    function applyPrice() {
+      const min = parseFloat(minPriceEl.value);
+      const max = parseFloat(maxPriceEl.value);
+      priceMin = isNaN(min) ? null : min;
+      priceMax = isNaN(max) ? null : max;
+      currentTab = 'all'; setActiveTabUI();
+      currentPage = 1; displayProducts();
+    }
+    minPriceEl.addEventListener('input', applyPrice);
+    maxPriceEl.addEventListener('input', applyPrice);
+
+    // ---- Offers & Recommended toggles (sidebar) ----
+    document.getElementById('discountedFilter').addEventListener('click', () => { discountedOnly = !discountedOnly; currentTab = 'all'; setActiveTabUI(); currentPage = 1; displayProducts(); });
+    document.getElementById('recommendedFilter').addEventListener('click', () => { recommendedOnly = !recommendedOnly; currentTab = 'all'; setActiveTabUI(); currentPage = 1; displayProducts(); });
+
+    // ---- Tabs (GLOBAL behavior: resets other filters) ----
+    function setActiveTabUI() {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelector(`.tab[data-tab="${currentTab}"]`)?.classList.add('active');
+    }
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        currentTab = tab.dataset.tab;
+        setActiveTabUI();
+        // Reset all other filters so tabs act on full catalog
+        resetFilters(); // clears everything else
+        currentPage = 1;
+        displayProducts();
+        renderOccasionArea();
+        syncOccasionUI();
+      });
+    });
+
+    // ---- Location dropdowns (Bangladesh – demo mapping) ----
+    const divisionEl = document.getElementById('division');
+    const districtEl = document.getElementById('district');
+    const cityEl = document.getElementById('city');
+
+    const districtsMap = {
+      'Dhaka': ['Dhaka', 'Savar', 'Dhanmondi'],
+      'Chittagong': ['Chittagong', "Cox's Bazar"],
+      'Khulna': ['Khulna', 'Jessore'],
+      'Rajshahi': ['Rajshahi'],
+      'Barishal': ['Barishal'],
+      'Sylhet': ['Sylhet'],
+      'Rangpur': ['Rangpur'],
+      'Mymensingh': ['Mymensingh']
+    };
+
+    divisionEl.addEventListener('change', () => {
+      selectedDivision = divisionEl.value || '';
+      selectedDistrict = ''; selectedCity = '';
+      districtEl.innerHTML = '<option value="">Select District</option>';
+      (districtsMap[selectedDivision] || []).forEach(d => {
+        const opt = document.createElement('option'); opt.value = d; opt.textContent = d; districtEl.appendChild(opt);
+      });
+      cityEl.innerHTML = '<option value="">Select City</option>';
+      currentTab = 'all'; setActiveTabUI();
+      currentPage = 1; displayProducts();
+    });
+
+    districtEl.addEventListener('change', () => {
+      selectedDistrict = districtEl.value || '';
+      selectedCity = '';
+      cityEl.innerHTML = '<option value="">Select City</option>';
+      if (selectedDistrict) { const opt = document.createElement('option'); opt.value = selectedDistrict; opt.textContent = selectedDistrict; cityEl.appendChild(opt); }
+      currentTab = 'all'; setActiveTabUI();
+      currentPage = 1; displayProducts();
+    });
+
+    cityEl.addEventListener('change', () => { selectedCity = cityEl.value || ''; currentTab = 'all'; setActiveTabUI(); currentPage = 1; displayProducts(); });
+
+    // ---- Reset helpers ----
+    function resetFilters() {
+      // Clear all non-tab filters
+      selectedMainCategory = ''; selectedSubcategory = '';
+      discountedOnly = false; recommendedOnly = false;
+      priceMin = null; priceMax = null;
+      selectedDivision = ''; selectedDistrict = ''; selectedCity = '';
+      selectedOccasionKey = '';
+      searchQuery = '';
+      // reset inputs / UI
+      document.querySelectorAll('.subcat').forEach(n => n.classList.remove('active-subcat'));
+      document.getElementById('minPrice').value = '';
+      document.getElementById('maxPrice').value = '';
+      divisionEl.value = ''; districtEl.innerHTML = '<option value="">Select District</option>';
+      cityEl.innerHTML = '<option value="">Select City</option>';
+      document.getElementById('searchInput').value = '';
+      syncOccasionUI();
+    }
+
+    // Initial open: show categories content
+    (function initOpen() {
+      document.querySelectorAll('.section .content').forEach((c, idx) => {
+        if (idx === 0 || c.id === 'occSidebar') {
+          c.style.display = 'block';
+          c.previousElementSibling.querySelector('.arrow').classList.add('down');
+        }
+      });
+    })();
+
+    // Initial render
+    displayProducts();
+    renderOccasionArea();
+    renderOccasionSidebar();
+    syncOccasionUI();
+    // Refresh occasion UI periodically (optional)
+    setInterval(() => { renderOccasionArea(); renderOccasionSidebar(); syncOccasionUI(); }, 10 * 60 * 1000);
+
+    // Clicks on active filter chips
+    activeFilters.addEventListener('click', (e) => { /* delegated in updateActiveFilterChips */ });
+  </script>
+
+  <!-- JavaScript Libraries -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/waypoints/waypoints.min.js"></script>
+  <script src="lib/counterup/counterup.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+  <!-- Template Javascript -->
+  <script src="js/main.js"></script>
+
+</body>
+
+</html>

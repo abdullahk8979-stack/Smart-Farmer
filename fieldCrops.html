@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Field Crops - Smart Farmers</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="Free HTML Templates" name="keywords">
+  <meta content="Free HTML Templates" name="description">
+
+  <!-- Favicon -->
+  <link href="img/favicon.ico" rel="icon">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Icon Font Stylesheet -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries Stylesheet -->
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Template Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f8fff8;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1,
+    h2 {
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      padding: 30px;
+      font-size: 10rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1400px;
+      margin: auto;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: 0.3s;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .card-content h2 {
+      font-size: 20px;
+      margin: 10px 0;
+      color: #1b5e20;
+    }
+
+    .short-info {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #666;
+    }
+
+    .details {
+      display: none;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: 10px;
+      color: #444;
+      text-align: left;
+    }
+
+    .toggle-btn {
+      background: #43a047;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .toggle-btn:hover {
+      background: #2e7d32;
+    }
+
+    .admin-panel {
+      max-width: 700px;
+      margin: auto;
+      background: #e8f5e9;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .admin-panel input,
+    .admin-panel textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .admin-panel button {
+      background: #388e3c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .admin-panel button:hover {
+      background: #2e7d32;
+    }
+  </style>
+
+    <!-- Authentication Script -->
+    <script src="auth.js"></script>
+    <script>
+        // Require authentication before page loads
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="top-bar">
+    <div class="top-left">
+      <img src="img/logo.png" alt="Logo" class="logo">
+      <span class="brand">Smart Farmers</span>
+    </div>
+
+    <div class="top-center">
+      <a href="live weather.html"><button id="weather-btn">🌤 Live Weather</button></a>
+    </div>
+
+    <div class="top-right">
+      <a href="ai chat.html"> <button id="voice-btn">🎤 AI Voice Assistant</button></a>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+
+        <li class="dropdown">
+          <a href="#" class="nav-link active">Farming</a>
+          <ul class="dropdown-menu">
+            <li><a href="fruitCrops.html">Fruit Crops</a></li>
+            <li><a href="fieldCrops.html" class="active">Field Crops</a></li>
+            <li><a href="vegetable.html">Vegetable Crops</a></li>
+            <li><a href="organic.html">Organic Culture</a></li>
+            <li><a href="Animal.html">Animal Farming</a></li>
+            <li><a href="water-management.html">Water Management</a></li>
+          </ul>
+        </li>
+
+        <li><a href="service.html" class="nav-link">Services</a></li>
+        <li><a href="subsidy.html" class="nav-link">Subsidy</a></li>
+        <li><a href="market_place.html" class="nav-link">Market_Place</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        
+        <li class="dropdown">
+          <a href="#" class="nav-link">Farmers</a>
+          <ul class="dropdown-menu">
+            <li><a href="Labor_log.html">Labor Job</a></li>
+            <li><a href="workers.html">Workers</a></li>
+            <li><a href="labor-profile.html">Labor_Profile</a></li>
+            <li><a href="payments.html">Payment History</a></li>
+          </ul>
+        </li>
+        
+           <li><a href="Export_Zone.html" class="nav-link">Export_Zone</a></li>
+                <li><a href="#" class="nav-link">Leaf_Disease</a></li>
+                <li><a href="#" class="nav-link">Yield_Prediction</a></li>
+
+                <!-- User Profile & Logout -->
+                <li class="dropdown">
+                    <a href="#" class="nav-link active" id="userProfileLink">
+                        <i class="fas fa-user"></i> <span id="userName">User</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" id="viewProfile">View Profile</a></li>
+                        <li><a href="#" id="logoutBtn">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+  <!-- Content Section -->
+  <h1>🌾 Field Crops Farming Information System 🌱</h1>
+
+  <!-- Field Crops Grid -->
+  <div class="grid" id="cropGrid">
+    <!-- Wheat -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/wheat.png" alt="Wheat">
+      <div class="card-content">
+        <h2>Wheat</h2>
+        <p class="short-info">Staple food grain, grown in cool seasons.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained loamy soil, pH 6.0–7.5.</p>
+          <p><b>Climate:</b> Cool temperate, 15–20°C.</p>
+          <p><b>Planting:</b> Sown in rows, 20–25cm spacing.</p>
+          <p><b>Irrigation:</b> 3–4 irrigations during growth.</p>
+          <p><b>Harvesting:</b> 120–140 days after sowing.</p>
+          <p><b>Yield:</b> 3–4 tons/ha.</p>
+          <p><b>Uses:</b> Bread, pasta, flour, animal feed.</p>
+          <p><b>Season:</b> Rabi (Winter) season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rice -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/rice-bowl.png" alt="Rice">
+      <div class="card-content">
+        <h2>Rice</h2>
+        <p class="short-info">Major cereal crop, requires flooded fields.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Clay loam with water retention.</p>
+          <p><b>Climate:</b> Hot and humid, 20–35°C.</p>
+          <p><b>Planting:</b> Transplant seedlings or direct seeding.</p>
+          <p><b>Irrigation:</b> Continuous flooding or alternate wetting.</p>
+          <p><b>Harvesting:</b> 110–150 days after transplanting.</p>
+          <p><b>Yield:</b> 4–6 tons/ha.</p>
+          <p><b>Uses:</b> Staple food, rice flour, brewing.</p>
+          <p><b>Season:</b> Kharif (Monsoon) season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Corn/Maize -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/corn.png" alt="Corn">
+      <div class="card-content">
+        <h2>Corn/Maize</h2>
+        <p class="short-info">Versatile crop for food, feed, and industry.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained fertile soil, pH 5.8–7.0.</p>
+          <p><b>Climate:</b> Warm, 18–27°C, frost-free.</p>
+          <p><b>Planting:</b> 60–75cm row spacing, 20–25cm plant spacing.</p>
+          <p><b>Irrigation:</b> Critical during tasseling and silking.</p>
+          <p><b>Harvesting:</b> 90–120 days after planting.</p>
+          <p><b>Yield:</b> 7–10 tons/ha.</p>
+          <p><b>Uses:</b> Human food, animal feed, ethanol, corn oil.</p>
+          <p><b>Season:</b> Both Kharif and Rabi seasons</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soybean -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/soy.png" alt="Soybean">
+      <div class="card-content">
+        <h2>Soybean</h2>
+        <p class="short-info">Oilseed crop rich in protein.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained loam, pH 6.0–7.0.</p>
+          <p><b>Climate:</b> Warm, 20–30°C.</p>
+          <p><b>Planting:</b> 45–60cm row spacing.</p>
+          <p><b>Irrigation:</b> 2–3 irrigations during pod formation.</p>
+          <p><b>Harvesting:</b> 80–120 days after sowing.</p>
+          <p><b>Yield:</b> 2–3 tons/ha.</p>
+          <p><b>Uses:</b> Oil extraction, animal feed, tofu, soy milk.</p>
+          <p><b>Season:</b> Kharif season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cotton -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/cotton.png" alt="Cotton">
+      <div class="card-content">
+        <h2>Cotton</h2>
+        <p class="short-info">Fiber crop, white gold of agriculture.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Black cotton soil, well-drained.</p>
+          <p><b>Climate:</b> Hot and dry, 21–30°C.</p>
+          <p><b>Planting:</b> 60–90cm row spacing.</p>
+          <p><b>Irrigation:</b> Regular during flowering and boll formation.</p>
+          <p><b>Harvesting:</b> 150–180 days after sowing.</p>
+          <p><b>Yield:</b> 2–3 tons/ha (lint).</p>
+          <p><b>Uses:</b> Textile industry, cottonseed oil, animal feed.</p>
+          <p><b>Season:</b> Kharif season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sugarcane -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/sugar-cane.png" alt="Sugarcane">
+      <div class="card-content">
+        <h2>Sugarcane</h2>
+        <p class="short-info">Tall perennial grass for sugar production.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Deep, well-drained loam or clay loam.</p>
+          <p><b>Climate:</b> Tropical to subtropical, 20–35°C.</p>
+          <p><b>Planting:</b> Setts planted in furrows, 90–120cm spacing.</p>
+          <p><b>Irrigation:</b> Frequent during growth period.</p>
+          <p><b>Harvesting:</b> 10–18 months after planting.</p>
+          <p><b>Yield:</b> 70–100 tons/ha.</p>
+          <p><b>Uses:</b> Sugar, jaggery, ethanol, bagasse for paper.</p>
+          <p><b>Season:</b> Year-round in tropical regions</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barley -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/128/686/686401.png" alt="Barley">
+      <div class="card-content">
+        <h2>Barley</h2>
+        <p class="short-info">Cereal grain for food, feed, and brewing.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained loam, pH 6.0–8.0.</p>
+          <p><b>Climate:</b> Cool, drought-tolerant.</p>
+          <p><b>Planting:</b> Sown in rows, 15–20cm spacing.</p>
+          <p><b>Irrigation:</b> 2–3 irrigations during critical stages.</p>
+          <p><b>Harvesting:</b> 90–120 days after sowing.</p>
+          <p><b>Yield:</b> 2.5–3.5 tons/ha.</p>
+          <p><b>Uses:</b> Animal feed, malting for beer, human food.</p>
+          <p><b>Season:</b> Rabi season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Millet (Pearl Millet) -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/128/2485/2485876.png" alt="Millet">
+      <div class="card-content">
+        <h2>Pearl Millet</h2>
+        <p class="short-info">Drought-resistant cereal for arid regions.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Sandy to loamy soils, well-drained.</p>
+          <p><b>Climate:</b> Hot and dry, 25–35°C.</p>
+          <p><b>Planting:</b> Broadcast or row sowing, 45–60cm spacing.</p>
+          <p><b>Irrigation:</b> Limited, drought-tolerant.</p>
+          <p><b>Harvesting:</b> 75–90 days after sowing.</p>
+          <p><b>Yield:</b> 1–2 tons/ha.</p>
+          <p><b>Uses:</b> Human food, animal feed, traditional bread.</p>
+          <p><b>Season:</b> Kharif season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sunflower -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/sunflower.png" alt="Sunflower">
+      <div class="card-content">
+        <h2>Sunflower</h2>
+        <p class="short-info">Oilseed crop with bright yellow flowers.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained sandy loam to clay loam.</p>
+          <p><b>Climate:</b> Warm, 20–25°C, frost-free.</p>
+          <p><b>Planting:</b> 45–60cm row spacing.</p>
+          <p><b>Irrigation:</b> Critical during flowering and seed development.</p>
+          <p><b>Harvesting:</b> 90–120 days after sowing.</p>
+          <p><b>Yield:</b> 1.5–2.5 tons/ha.</p>
+          <p><b>Uses:</b> Cooking oil, animal feed, ornamental.</p>
+          <p><b>Season:</b> Both Kharif and Rabi seasons</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Potato -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/potato.png" alt="Potato">
+      <div class="card-content">
+        <h2>Potato</h2>
+        <p class="short-info">Starchy tuber crop, important food worldwide.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained sandy loam, pH 5.0–6.5.</p>
+          <p><b>Climate:</b> Cool, 15–20°C.</p>
+          <p><b>Planting:</b> Seed tubers, 60–75cm row spacing.</p>
+          <p><b>Irrigation:</b> Regular, especially during tuber formation.</p>
+          <p><b>Harvesting:</b> 90–120 days after planting.</p>
+          <p><b>Yield:</b> 20–30 tons/ha.</p>
+          <p><b>Uses:</b> Food, chips, starch, animal feed.</p>
+          <p><b>Season:</b> Rabi season in plains</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Groundnut (Peanut) -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/peanut.png" alt="Groundnut">
+      <div class="card-content">
+        <h2>Groundnut</h2>
+        <p class="short-info">Oilseed and legume crop, grows underground.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Sandy loam, well-drained, pH 6.0–7.0.</p>
+          <p><b>Climate:</b> Warm, 25–30°C.</p>
+          <p><b>Planting:</b> 30–45cm row spacing.</p>
+          <p><b>Irrigation:</b> Light and frequent.</p>
+          <p><b>Harvesting:</b> 100–130 days after sowing.</p>
+          <p><b>Yield:</b> 2–3 tons/ha.</p>
+          <p><b>Uses:</b> Peanut oil, peanut butter, snacks, animal feed.</p>
+          <p><b>Season:</b> Kharif and Rabi seasons</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mustard -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/128/2491/2491834.png" alt="Mustard">
+      <div class="card-content">
+        <h2>Mustard</h2>
+        <p class="short-info">Oilseed crop, bright yellow flowering.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained loam to clay loam.</p>
+          <p><b>Climate:</b> Cool, 10–25°C.</p>
+          <p><b>Planting:</b> Broadcast or row sowing, 30–45cm spacing.</p>
+          <p><b>Irrigation:</b> 2–3 irrigations during critical stages.</p>
+          <p><b>Harvesting:</b> 100–120 days after sowing.</p>
+          <p><b>Yield:</b> 1–2 tons/ha.</p>
+          <p><b>Uses:</b> Mustard oil, condiments, animal feed.</p>
+          <p><b>Season:</b> Rabi season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jute -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/128/4155/4155412.png" alt="Jute">
+      <div class="card-content">
+        <h2>Jute</h2>
+        <p class="short-info">Fiber crop, golden fiber of Bangladesh.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Alluvial loam, well-drained.</p>
+          <p><b>Climate:</b> Warm and humid, 24–35°C.</p>
+          <p><b>Planting:</b> Broadcast sowing, later thinned.</p>
+          <p><b>Irrigation:</b> Regular during dry spells.</p>
+          <p><b>Harvesting:</b> 120–150 days after sowing.</p>
+          <p><b>Yield:</b> 2–3 tons/ha (dry fiber).</p>
+          <p><b>Uses:</b> Bags, carpets, textiles, geotextiles.</p>
+          <p><b>Season:</b> Pre-monsoon to monsoon</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chickpea (Gram) -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/chickpea.png" alt="Chickpea">
+      <div class="card-content">
+        <h2>Chickpea</h2>
+        <p class="short-info">Pulse crop, important source of protein.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Well-drained sandy loam to clay loam.</p>
+          <p><b>Climate:</b> Cool, 20–25°C during flowering.</p>
+          <p><b>Planting:</b> 30–45cm row spacing.</p>
+          <p><b>Irrigation:</b> 1–2 irrigations during critical stages.</p>
+          <p><b>Harvesting:</b> 90–120 days after sowing.</p>
+          <p><b>Yield:</b> 1–2 tons/ha.</p>
+          <p><b>Uses:</b> Human food, flour, snacks, animal feed.</p>
+          <p><b>Season:</b> Rabi season</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sorghum -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/128/2936/2936886.png" alt="Sorghum">
+      <div class="card-content">
+        <h2>Sorghum</h2>
+        <p class="short-info">Drought-resistant cereal, also known as jowar.</p>
+        <button class="toggle-btn">View Farming Info</button>
+        <div class="details">
+          <p><b>Soil:</b> Wide range, prefers well-drained loam.</p>
+          <p><b>Climate:</b> Warm, drought-tolerant.</p>
+          <p><b>Planting:</b> 45–60cm row spacing.</p>
+          <p><b>Irrigation:</b> Limited irrigation needed.</p>
+          <p><b>Harvesting:</b> 90–120 days after sowing.</p>
+          <p><b>Yield:</b> 2–4 tons/ha.</p>
+          <p><b>Uses:</b> Human food, animal feed, syrup, biofuel.</p>
+          <p><b>Season:</b> Both Kharif and Rabi seasons</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="admin-panel">
+    <h2>Admin: Add New Field Crop</h2>
+    <input type="text" id="cropName" placeholder="Crop Name" required>
+    <input type="text" id="cropImg" placeholder="Image URL" required>
+    <input type="text" id="shortInfo" placeholder="Short Description" required>
+    <textarea id="soil" placeholder="Soil Requirements"></textarea>
+    <textarea id="climate" placeholder="Climate Requirements"></textarea>
+    <textarea id="planting" placeholder="Planting Method and Spacing"></textarea>
+    <textarea id="irrigation" placeholder="Irrigation Requirements"></textarea>
+    <textarea id="harvesting" placeholder="Harvesting Time"></textarea>
+    <textarea id="yield" placeholder="Expected Yield"></textarea>
+    <textarea id="uses" placeholder="Uses and Applications"></textarea>
+    <input type="text" id="season" placeholder="Growing Season">
+    <button id="addCropBtn">Add Field Crop</button>
+  </div>
+
+  <script>
+    // Toggle farming details
+    function addToggleListeners() {
+      document.querySelectorAll(".toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const details = btn.nextElementSibling;
+          if (details.style.display === "block") {
+            details.style.display = "none";
+            btn.textContent = "View Farming Info";
+          } else {
+            details.style.display = "block";
+            btn.textContent = "Hide Farming Info";
+          }
+        });
+      });
+    }
+
+    // Initialize toggle listeners
+    addToggleListeners();
+
+    // Add new crop dynamically
+    document.getElementById("addCropBtn").addEventListener("click", () => {
+      const name = document.getElementById("cropName").value;
+      const img = document.getElementById("cropImg").value;
+      const shortInfo = document.getElementById("shortInfo").value;
+      const soil = document.getElementById("soil").value;
+      const climate = document.getElementById("climate").value;
+      const planting = document.getElementById("planting").value;
+      const irrigation = document.getElementById("irrigation").value;
+      const harvesting = document.getElementById("harvesting").value;
+      const yieldInfo = document.getElementById("yield").value;
+      const uses = document.getElementById("uses").value;
+      const season = document.getElementById("season").value;
+
+      if (!name || !img || !shortInfo) {
+        alert("Please fill at least Crop Name, Image URL, and Short Description.");
+        return;
+      }
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${img}" alt="${name}" onerror="this.src='https://img.icons8.com/color/96/000000/field.png'">
+        <div class="card-content">
+          <h2>${name}</h2>
+          <p class="short-info">${shortInfo}</p>
+          <button class="toggle-btn">View Farming Info</button>
+          <div class="details">
+            ${soil ? `<p><b>Soil:</b> ${soil}</p>` : ''}
+            ${climate ? `<p><b>Climate:</b> ${climate}</p>` : ''}
+            ${planting ? `<p><b>Planting:</b> ${planting}</p>` : ''}
+            ${irrigation ? `<p><b>Irrigation:</b> ${irrigation}</p>` : ''}
+            ${harvesting ? `<p><b>Harvesting:</b> ${harvesting}</p>` : ''}
+            ${yieldInfo ? `<p><b>Yield:</b> ${yieldInfo}</p>` : ''}
+            ${uses ? `<p><b>Uses:</b> ${uses}</p>` : ''}
+            ${season ? `<p><b>Season:</b> ${season}</p>` : ''}
+          </div>
+        </div>
+      `;
+      document.getElementById("cropGrid").appendChild(card);
+      addToggleListeners();
+
+      // Clear form
+      document.getElementById("cropName").value = '';
+      document.getElementById("cropImg").value = '';
+      document.getElementById("shortInfo").value = '';
+      document.getElementById("soil").value = '';
+      document.getElementById("climate").value = '';
+      document.getElementById("planting").value = '';
+      document.getElementById("irrigation").value = '';
+      document.getElementById("harvesting").value = '';
+      document.getElementById("yield").value = '';
+      document.getElementById("uses").value = '';
+      document.getElementById("season").value = '';
+      
+      alert("New field crop added successfully!");
+    });
+
+    // Image error handling
+    document.addEventListener("DOMContentLoaded", function() {
+      const images = document.querySelectorAll('img');
+      images.forEach(img => {
+        img.onerror = function() {
+          this.src = 'https://img.icons8.com/color/96/000000/field.png';
+          this.alt = 'Field Crop Icon';
+        };
+      });
+    });
+  </script>
+
+  <!-- Back to Top -->
+  <a href="#" class="btn btn-secondary py-3 fs-4 back-to-top" style="position: fixed; bottom: 20px; right: 20px; background: #4caf50; color: white; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+    <i class="bi bi-arrow-up"></i>
+  </a>
+
+  <!-- JavaScript Libraries -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/waypoints/waypoints.min.js"></script>
+  <script src="lib/counterup/counterup.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+  <!-- Template Javascript -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

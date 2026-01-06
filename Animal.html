@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Farming - Smart Farmers</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="Free HTML Templates" name="keywords">
+  <meta content="Free HTML Templates" name="description">
+
+  <!-- Favicon -->
+  <link href="img/favicon.ico" rel="icon">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Icon Font Stylesheet -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries Stylesheet -->
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Template Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f8fff8;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1,
+    h2 {
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      padding: 30px;
+      font-size: 10rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1400px;
+      margin: auto;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: 0.3s;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .card-content h2 {
+      font-size: 20px;
+      margin: 10px 0;
+      color: #1b5e20;
+    }
+
+    .short-info {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #666;
+    }
+
+    .details {
+      display: none;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: 10px;
+      color: #444;
+      text-align: left;
+    }
+
+    .toggle-btn {
+      background: #43a047;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .toggle-btn:hover {
+      background: #2e7d32;
+    }
+
+    .admin-panel {
+      max-width: 700px;
+      margin: auto;
+      background: #e8f5e9;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .admin-panel input,
+    .admin-panel textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .admin-panel button {
+      background: #388e3c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .admin-panel button:hover {
+      background: #2e7d32;
+    }
+  </style>
+
+    <!-- Authentication Script -->
+    <script src="auth.js"></script>
+    <script>
+        // Require authentication before page loads
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="top-bar">
+    <div class="top-left">
+      <img src="img/logo.png" alt="Logo" class="logo">
+      <span class="brand">Smart Farmers</span>
+    </div>
+
+    <div class="top-center">
+      <a href="live weather.html"><button id="weather-btn">🌤 Live Weather</button></a>
+    </div>
+
+    <div class="top-right">
+      <a href="ai chat.html"> <button id="voice-btn">🎤 AI Voice Assistant</button></a>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+
+        <li class="dropdown">
+          <a href="#" class="nav-link active">Farming</a>
+          <ul class="dropdown-menu">
+            <li><a href="fruitCrops.html">Fruit Crops</a></li>
+            <li><a href="fieldCrops.html">Field Crops</a></li>
+            <li><a href="vegetable.html">Vegetable Crops</a></li>
+            <li><a href="organic.html">Organic Culture</a></li>
+            <li><a href="animal-farming.html" class="active">Animal Farming</a></li>
+            <li><a href="water-management.html">Water Management</a></li>
+          </ul>
+        </li>
+
+        <li><a href="service.html" class="nav-link">Services</a></li>
+        <li><a href="subsidy.html" class="nav-link">Subsidy</a></li>
+        <li><a href="market_place.html" class="nav-link">Market_Place</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+
+        <li class="dropdown">
+          <a href="#" class="nav-link">Farmers</a>
+          <ul class="dropdown-menu">
+            <li><a href="Labor_log.html">Labor Job</a></li>
+            <li><a href="workers.html">Workers</a></li>
+            <li><a href="labor-profile.html">Labor_Profile</a></li>
+            <li><a href="payments.html">Payment History</a></li>
+          </ul>
+        </li>
+
+            <li><a href="Export_Zone.html" class="nav-link">Export_Zone</a></li>
+                <li><a href="#" class="nav-link">Leaf_Disease</a></li>
+                <li><a href="#" class="nav-link">Yield_Prediction</a></li>
+
+                <!-- User Profile & Logout -->
+                <li class="dropdown">
+                    <a href="#" class="nav-link active" id="userProfileLink">
+                        <i class="fas fa-user"></i> <span id="userName">User</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" id="viewProfile">View Profile</a></li>
+                        <li><a href="#" id="logoutBtn">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+  <!-- Content Section -->
+  <h1 style="font-size: 35px; margin: 10px;">🐄 Animal Farming Information System 🐓</h1>
+
+  <!-- Animal Farming Practices Grid -->
+  <div class="grid" id="animalFarmingGrid">
+    <!-- Dairy Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/cow.png" alt="Dairy Farming">
+      <div class="card-content">
+        <h2>Dairy Farming</h2>
+        <p class="short-info">Production of milk and milk products from cattle.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Breeds:</b> Holstein, Jersey, Brown Swiss, Guernsey</p>
+          <p><b>Housing:</b> Well-ventilated barns, comfortable bedding, clean environment</p>
+          <p><b>Feeding:</b> Green fodder, silage, concentrate, mineral supplements</p>
+          <p><b>Milk Yield:</b> 15-30 liters/day per cow</p>
+          <p><b>Management:</b> Regular milking (2-3 times daily), hygiene maintenance</p>
+          <p><b>Products:</b> Milk, cheese, butter, yogurt, ghee</p>
+          <p><b>Investment:</b> High initial cost, good returns with proper management</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Poultry Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/chicken.png" alt="Poultry Farming">
+      <div class="card-content">
+        <h2>Poultry Farming</h2>
+        <p class="short-info">Raising domesticated birds for eggs and meat.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Types:</b> Broilers (meat), Layers (eggs), Dual-purpose</p>
+          <p><b>Housing:</b> Deep litter system, cage system, free-range</p>
+          <p><b>Feeding:</b> Balanced feed (starter, grower, finisher, layer)</p>
+          <p><b>Production:</b> 250-320 eggs/year per layer, 1.5-2kg in 6 weeks (broiler)</p>
+          <p><b>Management:</b> Temperature control, vaccination, biosecurity</p>
+          <p><b>Products:</b> Eggs, meat, feathers, manure</p>
+          <p><b>Investment:</b> Moderate to high, quick returns</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Goat Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/goat.png" alt="Goat Farming">
+      <div class="card-content">
+        <h2>Goat Farming</h2>
+        <p class="short-info">Rearing goats for milk, meat, and fiber.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Breeds:</b> Saanen, Boer, Anglo-Nubian, Jamunapari</p>
+          <p><b>Housing:</b> Elevated sheds, dry bedding, good ventilation</p>
+          <p><b>Feeding:</b> Browsing, green leaves, concentrate, mineral blocks</p>
+          <p><b>Production:</b> 2-5 liters milk/day, 20-40kg meat weight</p>
+          <p><b>Management:</b> Regular deworming, hoof trimming, vaccination</p>
+          <p><b>Products:</b> Milk, meat (chevon), fiber (mohair), manure</p>
+          <p><b>Investment:</b> Low to moderate, good for small farmers</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pig Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/pig.png" alt="Pig Farming">
+      <div class="card-content">
+        <h2>Pig Farming</h2>
+        <p class="short-info">Raising pigs for pork and other products.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Breeds:</b> Yorkshire, Duroc, Hampshire, Landrace</p>
+          <p><b>Housing:</b> Concrete floors, wallows, separate farrowing pens</p>
+          <p><b>Feeding:</b> Grains, kitchen waste, protein supplements</p>
+          <p><b>Production:</b> 90-110kg in 5-6 months, 8-12 piglets/litter</p>
+          <p><b>Management:</b> Hygiene, vaccination, parasite control</p>
+          <p><b>Products:</b> Pork, bacon, ham, lard, leather</p>
+          <p><b>Investment:</b> Moderate, good feed conversion ratio</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fish Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/fish.png" alt="Fish Farming">
+      <div class="card-content">
+        <h2>Fish Farming (Aquaculture)</h2>
+        <p class="short-info">Cultivation of fish in controlled environments.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Species:</b> Carp, Tilapia, Catfish, Trout, Rohu, Katla</p>
+          <p><b>Systems:</b> Ponds, tanks, cages, raceways, integrated systems</p>
+          <p><b>Feeding:</b> Commercial pellets, natural food, supplements</p>
+          <p><b>Production:</b> 3-10 tons/acre/year depending on system</p>
+          <p><b>Management:</b> Water quality, feeding, disease control, harvesting</p>
+          <p><b>Products:</b> Fresh fish, processed fish, fish oil, fertilizer</p>
+          <p><b>Investment:</b> Moderate to high, profitable with good management</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sheep Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/sheep.png" alt="Sheep Farming">
+      <div class="card-content">
+        <h2>Sheep Farming</h2>
+        <p class="short-info">Rearing sheep for wool, meat, and milk.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Breeds:</b> Merino, Dorset, Suffolk, Rambouillet</p>
+          <p><b>Housing:</b> Simple shelters, protection from predators</p>
+          <p><b>Feeding:</b> Grazing, hay, silage, mineral supplements</p>
+          <p><b>Production:</b> 2-5kg wool/year, 40-60kg meat weight</p>
+          <p><b>Management:</b> Shearing, foot care, parasite control</p>
+          <p><b>Products:</b> Wool, meat (mutton), milk, leather, manure</p>
+          <p><b>Investment:</b> Low to moderate, good for arid regions</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rabbit Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/rabbit.png" alt="Rabbit Farming">
+      <div class="card-content">
+        <h2>Rabbit Farming</h2>
+        <p class="short-info">Raising rabbits for meat, fur, and as pets.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Breeds:</b> New Zealand White, Californian, Flemish Giant</p>
+          <p><b>Housing:</b> Hutches or cages, clean bedding, protection from extremes</p>
+          <p><b>Feeding:</b> Hay, fresh greens, pellets, clean water</p>
+          <p><b>Production:</b> Fast growth, 5-8 kits/litter, 6-8 litters/year</p>
+          <p><b>Management:</b> Clean environment, breeding management, health care</p>
+          <p><b>Products:</b> Meat (low cholesterol), fur, manure, pets</p>
+          <p><b>Investment:</b> Very low, ideal for beginners</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Duck Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/duck.png" alt="Duck Farming">
+      <div class="card-content">
+        <h2>Duck Farming</h2>
+        <p class="short-info">Raising ducks for eggs, meat, and feathers.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Breeds:</b> Pekin, Khaki Campbell, Muscovy, Indian Runner</p>
+          <p><b>Housing:</b> Access to water, sheltered areas, nesting boxes</p>
+          <p><b>Feeding:</b> Grains, aquatic plants, insects, commercial feed</p>
+          <p><b>Production:</b> 200-300 eggs/year, 2-3kg in 7-8 weeks</p>
+          <p><b>Management:</b> Water management, predator control, health care</p>
+          <p><b>Products:</b> Eggs, meat, feathers, down, manure</p>
+          <p><b>Investment:</b> Low to moderate, good for integrated farming</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buffalo Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/water-buffalo.png" alt="Buffalo Farming">
+      <div class="card-content">
+        <h2>Buffalo Farming</h2>
+        <p class="short-info">Rearing buffaloes for milk and draft power.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Breeds:</b> Murrah, Nili-Ravi, Surti, Mediterranean</p>
+          <p><b>Housing:</b> Wallows for cooling, clean shelters, proper drainage</p>
+          <p><b>Feeding:</b> Green fodder, straw, concentrate, mineral mix</p>
+          <p><b>Production:</b> 5-15 liters milk/day (high fat content 6-8%)</p>
+          <p><b>Management:</b> Regular bathing, hoof care, health management</p>
+          <p><b>Products:</b> Milk (for paneer), meat, draft power, manure</p>
+          <p><b>Investment:</b> High, but milk fetches good price</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beekeeping -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/beehive.png" alt="Beekeeping">
+      <div class="card-content">
+        <h2>Beekeeping (Apiculture)</h2>
+        <p class="short-info">Maintaining bee colonies for honey and pollination.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Bees:</b> Italian, Carniolan, Indian honey bees</p>
+          <p><b>Equipment:</b> Hives, frames, smoker, extractor, protective gear</p>
+          <p><b>Feeding:</b> Sugar syrup during dearth periods</p>
+          <p><b>Production:</b> 10-50 kg honey/hive/year plus other products</p>
+          <p><b>Management:</b> Colony inspection, disease control, honey extraction</p>
+          <p><b>Products:</b> Honey, beeswax, propolis, royal jelly, pollination services</p>
+          <p><b>Investment:</b> Low, excellent additional income source</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Turkey Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/turkey.png" alt="Turkey Farming">
+      <div class="card-content">
+        <h2>Turkey Farming</h2>
+        <p class="short-info">Raising turkeys for meat production.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Breeds:</b> Broad Breasted White, Bronze, Bourbon Red</p>
+          <p><b>Housing:</b> Spacious pens, roosting areas, good ventilation</p>
+          <p><b>Feeding:</b> High-protein feed, grains, greens</p>
+          <p><b>Production:</b> 10-20kg in 14-22 weeks, popular for holidays</p>
+          <p><b>Management:</b> Temperature control, disease prevention, marketing</p>
+          <p><b>Products:</b> Meat, feathers, manure</p>
+          <p><b>Investment:</b> Moderate, seasonal demand pattern</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quail Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/quail.png" alt="Quail Farming">
+      <div class="card-content">
+        <h2>Quail Farming</h2>
+        <p class="short-info">Small bird farming for eggs and meat.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Breeds:</b> Japanese Quail, Bobwhite, Coturnix</p>
+          <p><b>Housing:</b> Battery cages, proper ventilation, temperature control</p>
+          <p><b>Feeding:</b> High-protein feed, greens, calcium supplements</p>
+          <p><b>Production:</b> 250-300 eggs/year, mature in 6 weeks</p>
+          <p><b>Management:</b> Space management, health care, egg collection</p>
+          <p><b>Products:</b> Eggs (small but nutritious), meat, manure</p>
+          <p><b>Investment:</b> Very low, requires minimal space</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ostrich Farming -->
+    <div class="card">
+      <img src="https://img.icons8.com/color/96/ostrich.png" alt="Ostrich Farming">
+      <div class="card-content">
+        <h2>Ostrich Farming</h2>
+        <p class="short-info">Exotic bird farming for meat, leather, and feathers.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Types:</b> African Black, Blue Neck, Red Neck</p>
+          <p><b>Housing:</b> Large fenced areas, shelters, proper fencing</p>
+          <p><b>Feeding:</b> Greens, grains, commercial feed, supplements</p>
+          <p><b>Production:</b> 100-150kg meat/bird, valuable leather and feathers</p>
+          <p><b>Management:</b> Specialized care, handling equipment, marketing</p>
+          <p><b>Products:</b> Meat (low fat), leather, feathers, oil</p>
+          <p><b>Investment:</b> High, niche market with high returns</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Emu Farming -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/128/1998/1998610.png" alt="Emu Farming">
+      <div class="card-content">
+        <h2>Emu Farming</h2>
+        <p class="short-info">Large flightless bird farming for oil and meat.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Characteristics:</b> Second largest bird, native to Australia</p>
+          <p><b>Housing:</b> Large enclosures, shelters, secure fencing</p>
+          <p><b>Feeding:</b> Greens, grains, commercial ratite feed</p>
+          <p><b>Production:</b> Valuable oil, lean meat, leather, feathers</p>
+          <p><b>Management:</b> Specialized knowledge, proper handling</p>
+          <p><b>Products:</b> Oil (cosmetic/medicinal), meat, leather, feathers</p>
+          <p><b>Investment:</b> High, requires expertise and proper market</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Snail Farming -->
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/128/2917/2917890.png" alt="Snail Farming">
+      <div class="card-content">
+        <h2>Snail Farming (Heliciculture)</h2>
+        <p class="short-info">Rearing snails for meat and cosmetic industry.</p>
+        <button class="toggle-btn">View Details</button>
+        <div class="details">
+          <p><b>Species:</b> Giant African Land Snail, Garden Snail</p>
+          <p><b>Housing:</b> Pens or boxes, moist environment, soil substrate</p>
+          <p><b>Feeding:</b> Leaves, vegetables, fruits, calcium supplements</p>
+          <p><b>Production:</b> Slow growth, high demand in certain markets</p>
+          <p><b>Management:</b> Moisture control, predator protection, harvesting</p>
+          <p><b>Products:</b> Snail meat (escargot), snail slime (cosmetics), shells</p>
+          <p><b>Investment:</b> Low, but requires specific market</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="admin-panel">
+    <h2>Admin: Add New Animal Farming Practice</h2>
+    <input type="text" id="farmingName" placeholder="Farming Practice Name" required>
+    <input type="text" id="farmingImg" placeholder="Image URL" required>
+    <input type="text" id="shortInfo" placeholder="Short Description" required>
+    <textarea id="breeds" placeholder="Common Breeds/Types"></textarea>
+    <textarea id="housing" placeholder="Housing Requirements"></textarea>
+    <textarea id="feeding" placeholder="Feeding Requirements"></textarea>
+    <textarea id="production" placeholder="Production Information"></textarea>
+    <textarea id="management" placeholder="Management Practices"></textarea>
+    <textarea id="products" placeholder="Products/Outputs"></textarea>
+    <textarea id="investment" placeholder="Investment Requirements"></textarea>
+    <button id="addFarmingBtn">Add Farming Practice</button>
+  </div>
+
+  <script>
+    // Toggle details
+    function addToggleListeners() {
+      document.querySelectorAll(".toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const details = btn.nextElementSibling;
+          if (details.style.display === "block") {
+            details.style.display = "none";
+            btn.textContent = "View Details";
+          } else {
+            details.style.display = "block";
+            btn.textContent = "Hide Details";
+          }
+        });
+      });
+    }
+
+    // Initialize toggle listeners
+    addToggleListeners();
+
+    // Add new animal farming practice dynamically
+    document.getElementById("addFarmingBtn").addEventListener("click", () => {
+      const name = document.getElementById("farmingName").value;
+      const img = document.getElementById("farmingImg").value;
+      const shortInfo = document.getElementById("shortInfo").value;
+      const breeds = document.getElementById("breeds").value;
+      const housing = document.getElementById("housing").value;
+      const feeding = document.getElementById("feeding").value;
+      const production = document.getElementById("production").value;
+      const management = document.getElementById("management").value;
+      const products = document.getElementById("products").value;
+      const investment = document.getElementById("investment").value;
+
+      if (!name || !img || !shortInfo) {
+        alert("Please fill at least Practice Name, Image URL, and Short Description.");
+        return;
+      }
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${img}" alt="${name}" onerror="this.src='https://img.icons8.com/color/96/000000/livestock.png'">
+        <div class="card-content">
+          <h2>${name}</h2>
+          <p class="short-info">${shortInfo}</p>
+          <button class="toggle-btn">View Details</button>
+          <div class="details">
+            ${breeds ? `<p><b>Breeds:</b> ${breeds}</p>` : ''}
+            ${housing ? `<p><b>Housing:</b> ${housing}</p>` : ''}
+            ${feeding ? `<p><b>Feeding:</b> ${feeding}</p>` : ''}
+            ${production ? `<p><b>Production:</b> ${production}</p>` : ''}
+            ${management ? `<p><b>Management:</b> ${management}</p>` : ''}
+            ${products ? `<p><b>Products:</b> ${products}</p>` : ''}
+            ${investment ? `<p><b>Investment:</b> ${investment}</p>` : ''}
+          </div>
+        </div>
+      `;
+      document.getElementById("animalFarmingGrid").appendChild(card);
+      addToggleListeners();
+
+      // Clear form
+      document.getElementById("farmingName").value = '';
+      document.getElementById("farmingImg").value = '';
+      document.getElementById("shortInfo").value = '';
+      document.getElementById("breeds").value = '';
+      document.getElementById("housing").value = '';
+      document.getElementById("feeding").value = '';
+      document.getElementById("production").value = '';
+      document.getElementById("management").value = '';
+      document.getElementById("products").value = '';
+      document.getElementById("investment").value = '';
+
+      alert("New animal farming practice added successfully!");
+    });
+
+    // Image error handling
+    document.addEventListener("DOMContentLoaded", function () {
+      const images = document.querySelectorAll('img');
+      images.forEach(img => {
+        img.onerror = function () {
+          this.src = 'https://img.icons8.com/color/96/000000/livestock.png';
+          this.alt = 'Animal Farming Icon';
+        };
+      });
+    });
+  </script>
+
+  <!-- Back to Top -->
+  <a href="#" class="btn btn-secondary py-3 fs-4 back-to-top"
+    style="position: fixed; bottom: 20px; right: 20px; background: #ff9800; color: white; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+    <i class="bi bi-arrow-up"></i>
+  </a>
+
+  <!-- JavaScript Libraries -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/waypoints/waypoints.min.js"></script>
+  <script src="lib/counterup/counterup.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+  <!-- Template Javascript -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

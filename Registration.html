@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Page</title>
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #fffff8;
+        }
+
+        /* MAIN LAYOUT */
+        .container {
+            display: flex;
+            flex: 1;
+        }
+
+
+        .left-side {
+            width: 55%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            /* যদি ব্যাকগ্রাউন্ড ইমেজ দেন */
+            background: url("img/reg2.jpg") center/cover no-repeat;
+            color: white;
+            position: relative;
+            gap: 10px;
+        }
+
+        .left-side::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(24, 24, 24, 0.4);
+            /* টেক্সট পড়তে সুবিধা */
+            z-index: 0;
+        }
+
+        .left-side * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* টেক্সট একটু বড় */
+        .left-side h1 {
+            margin-bottom: 10px;
+            font-weight: 800;
+            font-size: clamp(28px, 3.4vw, 42px);
+        }
+
+        .left-side h2 {
+            margin-bottom: 10px;
+            font-size: clamp(18px, 2.2vw, 26px);
+            font-weight: 600;
+        }
+
+        .left-side p {
+            margin-bottom: 12px;
+            font-size: clamp(14px, 1.4vw, 18px);
+            line-height: 1.5;
+        }
+
+
+        /* ভিডিও কার্ড */
+        .video-section {
+            width: 100%;
+            max-width: 560px;
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(2px);
+            padding: 12px;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+            margin-top: 8px;
+        }
+
+        /* ক্যাপশন */
+        .video-caption {
+            margin-top: 8px;
+            font-size: clamp(12px, 1.2vw, 14px);
+            opacity: 0.9;
+        }
+
+        .watch-video {
+            margin-top: 10px;
+            color: #ffffff;
+            /* নতুন রঙ (হলুদ) */
+            font-size: 20px;
+            /* সাইজ বাড়ানো হলো */
+            font-weight: bold;
+            /* টেক্সট মোটা করা */
+            text-decoration: none;
+            /* আন্ডারলাইন সরাতে চাইলে */
+            cursor: pointer;
+            transition: color 0.3s ease;
+            /* hover করলে মসৃণ ইফেক্ট */
+        }
+
+        .watch-video:hover {
+            color: #ffffff;
+            /* hover করলে সাদা হবে */
+        }
+
+
+
+
+        /* RIGHT SIDE (60%) */
+        .right-side {
+            width: 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 800px;
+            background: #57ce8d;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .register-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2d3436;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .roles {
+            display: flex;
+            gap: 20px;
+            margin: 10px 0;
+        }
+
+        .checkbox {
+            margin-top: 10px;
+        }
+
+        .checkbox label {
+            font-weight: normal;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0a4121;
+            color: #fff;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #d42e52;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 20px;
+        }
+
+        .login-link a {
+            color: #4e0bba;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #2d3436;
+            color: white;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #f1f1f1;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Select fields look like inputs */
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="left-side">
+            <h1>Registration</h1>
+            <div class="logo">[LOGO]</div>
+            <h2>Connecting Farmers & Buyers — Fresh Market at your doorstep</h2>
+            <p>
+                We ensure safety, authenticity, and fair pricing for farmers and
+                customers.
+            </p>
+
+            <!-- VIDEO: Local MP4 -->
+            <div id="video" class="video-section">
+                <video controls width="100%" preload="metadata" playsinline>
+                    <source src="vedios/reg.mp4" type="video/mp4" />
+                    আপনার ব্রাউজার ভিডিও সাপোর্ট করছে না।
+                </video>
+                <p class="video-caption">Watch how Smart Farmer works</p>
+            </div>
+
+            <!-- Optional: if you still want the link to jump to the video -->
+            <a href="https://www.youtube.com/watch?v=Vf_shMr3pbw" class="watch-video">▶ Watch more Video</a>
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="right-side">
+            <div class="register-container">
+                <h2>Create your account</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>Full Name:</label>
+                        <input type="text" id="fullname" required />
+                        <div class="error" id="fullnameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="email" required />
+                        <div class="error" id="emailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone:</label>
+                        <input type="text" id="phone" required />
+                        <div class="error" id="phoneError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>National ID (NID):</label>
+                        <input type="text" id="nid" required />
+                        <div class="error" id="nidError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Division:</label>
+                        <select id="division" required>
+                            <option value="">-- Select Division --</option>
+                        </select>
+                        <div class="error" id="divisionError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>District:</label>
+                        <select id="district" required disabled>
+                            <option value="">-- Select District --</option>
+                        </select>
+                        <div class="error" id="districtError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>City:</label>
+                        <select id="city" required disabled>
+                            <option value="">-- Select City --</option>
+                        </select>
+                        <div class="error" id="cityError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Role:</label>
+                        <div class="roles">
+                            <label><input type="radio" name="role" value="Buyer" /> Buyer</label>
+                            <label><input type="radio" name="role" value="Seller" />
+                                Seller</label>
+                            <label><input type="radio" name="role" value="Both" /> Both</label>
+                        </div>
+                        <div class="error" id="roleError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password:</label>
+                        <input type="password" id="password" required />
+                        <div class="error" id="passwordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Confirm Password:</label>
+                        <input type="password" id="confirmPassword" required />
+                        <div class="error" id="confirmPasswordError"></div>
+                    </div>
+
+                    <div class="checkbox">
+                        <label>
+                            <input type="checkbox" id="terms" /> I agree to Terms & Privacy
+                        </label>
+                        <div class="error" id="termsError"></div>
+                    </div>
+
+                    <button type="submit">REGISTER</button>
+                </form>
+
+                <div class="login-link">
+                    Already have an account? <a href="login.html">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="#">Help</a> | <a href="#">Terms</a> |
+        <a href="#">Privacy</a>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script>
+        // Handle registration form submission
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('registerForm');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                clearAllErrors();
+
+                // Get form values
+                const fullname = document.getElementById('fullname').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const nid = document.getElementById('nid').value.trim();
+                const division = document.getElementById('division').value;
+                const district = document.getElementById('district').value;
+                const city = document.getElementById('city').value;
+                const roleElements = document.getElementsByName('role');
+                let role = '';
+                for (let i = 0; i < roleElements.length; i++) {
+                    if (roleElements[i].checked) {
+                        role = roleElements[i].value;
+                        break;
+                    }
+                }
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const termsChecked = document.getElementById('terms').checked;
+
+                // Validation
+                let hasError = false;
+
+                if (!fullname) {
+                    showError('fullnameError', 'Full name is required');
+                    hasError = true;
+                }
+
+                if (!email) {
+                    showError('emailError', 'Email is required');
+                    hasError = true;
+                } else if (!validateEmail(email)) {
+                    showError('emailError', 'Please enter a valid email');
+                    hasError = true;
+                }
+
+                if (!phone) {
+                    showError('phoneError', 'Phone number is required');
+                    hasError = true;
+                } else if (!validatePhone(phone)) {
+                    showError('phoneError', 'Please enter a valid Bangladesh phone number (01XXXXXXXXX)');
+                    hasError = true;
+                }
+
+                if (!nid) {
+                    showError('nidError', 'NID is required');
+                    hasError = true;
+                } else if (!validateNID(nid)) {
+                    showError('nidError', 'NID must be 10, 13, or 17 digits');
+                    hasError = true;
+                }
+
+                if (!division) {
+                    showError('divisionError', 'Please select a division');
+                    hasError = true;
+                }
+
+                if (!district) {
+                    showError('districtError', 'Please select a district');
+                    hasError = true;
+                }
+
+                if (!city) {
+                    showError('cityError', 'Please select a city');
+                    hasError = true;
+                }
+
+                if (!role) {
+                    showError('roleError', 'Please select a role');
+                    hasError = true;
+                }
+
+                if (!password) {
+                    showError('passwordError', 'Password is required');
+                    hasError = true;
+                } else if (!validatePassword(password)) {
+                    showError('passwordError', 'Password must be at least 6 characters');
+                    hasError = true;
+                }
+
+                if (!confirmPassword) {
+                    showError('confirmPasswordError', 'Please confirm your password');
+                    hasError = true;
+                } else if (password !== confirmPassword) {
+                    showError('confirmPasswordError', 'Passwords do not match');
+                    hasError = true;
+                }
+
+                if (!termsChecked) {
+                    showError('termsError', 'You must agree to Terms & Privacy');
+                    hasError = true;
+                }
+
+                if (hasError) {
+                    return;
+                }
+
+                // Register user
+                const userData = {
+                    fullname: fullname,
+                    email: email,
+                    phone: phone,
+                    nid: nid,
+                    division: division,
+                    district: district,
+                    city: city,
+                    role: role,
+                    password: password
+                };
+
+                const result = registerUser(userData);
+
+                if (result.success) {
+                    alert(result.message + ' Please login to continue.');
+                    window.location.href = 'login.html';
+                } else {
+                    showError('emailError', result.message);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
