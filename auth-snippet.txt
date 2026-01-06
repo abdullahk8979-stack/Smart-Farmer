@@ -1,0 +1,8 @@
+<!-- Authentication Script - Add this to the <head> section of all protected pages -->
+<script src="auth.js"></script>
+<script>
+    // Require authentication before page loads
+    if (!isLoggedIn()) {
+        window.location.href = 'login.html';
+    }
+</script>
